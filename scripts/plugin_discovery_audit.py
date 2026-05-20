@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Audit plugin-level discovery surfaces for Codex Supercharge.
+
+This complements per-skill validation by checking the files that route users
+into skills: the plugin manifest default prompt, skill index, router skill, and
+routing-boundary reference.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+
+SKILL_REF_RE = re.compile(r"\$([a-z0-9][a-z0-9-]*)\b")
+REFERENCE_RE = re.compile(r"references/[A-Za-z0-9._/-]+\.md")
+
+
+@dataclass(frozen=True)
+class Finding:
+    priority: str
+    surface: str
+    message: str
+
+
+def parse_args() -> argparse.Namespace:
+    default_root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(
+        description="Audit Codex Supercharge plugin discovery and routing surfaces."
+    )
+    parser.add_argument(
+        "--plugin-root",
+        default=str(default_root),
+        help="Path to the plugin root (default: parent of this script directory).",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit nonzero for P2/P3 findings, not only P1 discovery failures.",
+    )
+    return parser.parse_args()
+
+
+def parse_frontmatter_name(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return ""
+
+    for index, line in enumerate(lines[1:], start=1):
+        if line.strip() == "---":
+            block = lines[1:index]
+            break
+    else:
+        return ""
+
+    for line in block:
+        match = re.match(r"^name:\s*['\"]?([^'\"]+)['\"]?\s*$", line)
+        if match:
+            return match.group(1).strip()
+    return ""
+
+
+def discover_skills(plugin_root: Path) -> tuple[set[str], list[Finding]]:
+    findings: list[Finding] = []
+    skills_root = plugin_root / "skills"
+    if not skills_root.is_dir():
+        return set(), [Finding("P1", "skills", f"Missing skills dir: {skills_root}")]
+
+    skills: set[str] = set()
+    for skill_md in sorted(skills_root.glob("*/SKILL.md")):
+        folder_name = skill_md.parent.name
+        frontmatter_name = parse_frontmatter_name(skill_md)
+        skills.add(folder_name)
+        if not frontmatter_name:
+            findings.append(
+                Finding("P1", folder_name, f"Missing frontmatter name in {skill_md}")
+            )
+        elif frontmatter_name != folder_name:
+            findings.append(
+                Finding(
+                    "P1",
+                    folder_name,
+                    f"Frontmatter name `{frontmatter_name}` differs from folder `{folder_name}`.",
+                )
+            )
+    return skills, findings
+
+
+def read_text(path: Path, surface: str, findings: list[Finding]) -> str:
+    if not path.is_file():
+        findings.append(Finding("P1", surface, f"Missing required file: {path}"))
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def skill_refs(text: str) -> set[str]:
+    return set(SKILL_REF_RE.findall(text))
+
+
+def reference_paths(text: str) -> set[str]:
+    return set(REFERENCE_RE.findall(text))
+
+
+def check_refs(
+    *,
+    surface: str,
+    text: str,
+    plugin_root: Path,
+    skills: set[str],
+    findings: list[Finding],
+) -> set[str]:
+    refs = skill_refs(text)
+    for ref in sorted(refs - skills):
+        findings.append(Finding("P1", surface, f"Unknown skill reference `${ref}`."))
+
+    for ref_path in sorted(reference_paths(text)):
+        if not (plugin_root / ref_path).is_file():
+            findings.append(
+                Finding("P1", surface, f"Missing referenced file `{ref_path}`.")
+            )
+    return refs
+
+
+def load_manifest(plugin_root: Path, findings: list[Finding]) -> dict:
+    manifest_path = plugin_root / ".codex-plugin" / "plugin.json"
+    if not manifest_path.is_file():
+        findings.append(Finding("P1", "manifest", f"Missing manifest: {manifest_path}"))
+        return {}
+
+    try:
+        return json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        findings.append(Finding("P1", "manifest", f"Invalid JSON: {exc}"))
+        return {}
+
+
+def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
+    findings: list[Finding] = []
+    skills, skill_findings = discover_skills(plugin_root)
+    findings.extend(skill_findings)
+
+    index_text = read_text(plugin_root / "SKILL_INDEX.md", "SKILL_INDEX.md", findings)
+    index_refs = check_refs(
+        surface="SKILL_INDEX.md",
+        text=index_text,
+        plugin_root=plugin_root,
+        skills=skills,
+        findings=findings,
+    )
+    missing_from_index = skills - index_refs
+    extra_in_index = index_refs - skills
+    for name in sorted(missing_from_index):
+        findings.append(Finding("P1", "SKILL_INDEX.md", f"Missing `${name}` entry."))
+    for name in sorted(extra_in_index):
+        findings.append(Finding("P1", "SKILL_INDEX.md", f"Stale `${name}` entry."))
+    if "Installed skills:" not in index_text:
+        findings.append(
+            Finding("P3", "SKILL_INDEX.md", "Missing `Installed skills:` marker.")
+        )
+
+    router_text = read_text(
+        plugin_root / "skills" / "codex-supercharge-router" / "SKILL.md",
+        "router",
+        findings,
+    )
+    router_refs = check_refs(
+        surface="router",
+        text=router_text,
+        plugin_root=plugin_root,
+        skills=skills,
+        findings=findings,
+    )
+    if not router_refs:
+        findings.append(Finding("P2", "router", "Router does not reference any skills."))
+    if "references/skill-routing-boundaries.md" not in router_text:
+        findings.append(
+            Finding(
+                "P2",
+                "router",
+                "Router does not point to `references/skill-routing-boundaries.md`.",
+            )
+        )
+
+    boundaries_text = read_text(
+        plugin_root / "references" / "skill-routing-boundaries.md",
+        "skill-routing-boundaries.md",
+        findings,
+    )
+    check_refs(
+        surface="skill-routing-boundaries.md",
+        text=boundaries_text,
+        plugin_root=plugin_root,
+        skills=skills,
+        findings=findings,
+    )
+
+    manifest = load_manifest(plugin_root, findings)
+    default_prompt = manifest.get("interface", {}).get("defaultPrompt")
+    if not isinstance(default_prompt, list) or not default_prompt:
+        findings.append(
+            Finding("P1", "manifest.defaultPrompt", "Missing non-empty defaultPrompt list.")
+        )
+        default_prompt_text = ""
+    else:
+        if not all(isinstance(line, str) and line.strip() for line in default_prompt):
+            findings.append(
+                Finding(
+                    "P1",
+                    "manifest.defaultPrompt",
+                    "defaultPrompt must contain only non-empty strings.",
+                )
+            )
+        default_prompt_text = "\n".join(default_prompt)
+
+    default_refs = check_refs(
+        surface="manifest.defaultPrompt",
+        text=default_prompt_text,
+        plugin_root=plugin_root,
+        skills=skills,
+        findings=findings,
+    )
+    ordered_default_refs = SKILL_REF_RE.findall(default_prompt_text)
+    if not ordered_default_refs:
+        findings.append(
+            Finding("P2", "manifest.defaultPrompt", "No skill references in defaultPrompt.")
+        )
+    elif ordered_default_refs[0] != "codex-supercharge-router":
+        findings.append(
+            Finding(
+                "P2",
+                "manifest.defaultPrompt",
+                "First defaultPrompt skill should be `$codex-supercharge-router`.",
+            )
+        )
+    if "mcp-server-lab" in default_refs and "mcp-safety-review" not in default_refs:
+        findings.append(
+            Finding(
+                "P2",
+                "manifest.defaultPrompt",
+                "Mentions `$mcp-server-lab` without `$mcp-safety-review`.",
+            )
+        )
+
+    return skills, findings
+
+
+def print_report(plugin_root: Path, skills: set[str], findings: list[Finding]) -> None:
+    counts = {"P1": 0, "P2": 0, "P3": 0}
+    for finding in findings:
+        counts[finding.priority] = counts.get(finding.priority, 0) + 1
+
+    print("# Plugin Discovery Audit")
+    print(f"Plugin root: {plugin_root}")
+    print(f"Skills: {len(skills)}")
+    print(f"Findings: P1={counts['P1']} P2={counts['P2']} P3={counts['P3']}")
+    if findings:
+        print()
+        for finding in findings:
+            print(f"- [{finding.priority}] {finding.surface}: {finding.message}")
+    else:
+        print("OK")
+
+
+def main() -> int:
+    args = parse_args()
+    plugin_root = Path(args.plugin_root).resolve()
+    skills, findings = audit(plugin_root)
+    print_report(plugin_root, skills, findings)
+
+    if any(f.priority == "P1" for f in findings):
+        return 1
+    if args.strict and findings:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

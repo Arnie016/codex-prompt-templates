@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local/private automation artifacts
+.agent-runs/
+.memsearch/
+memory.md
+automations/
+
+# Source research clones and generated bulky outputs
+sources/
+vendor/
+tmp/
+dist/
+build/
+*.log
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

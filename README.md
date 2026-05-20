@@ -1,0 +1,174 @@
+# Codex Agent Skills
+
+Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo
+intelligence, memory, and AI coding-agent ops.
+
+This is an unofficial, community/local skill pack for Codex. It packages
+repeatable engineering workflows as `SKILL.md` folders with shared references
+and scripts so Codex can choose better context, inspect repositories faster,
+handle MCP/tool risk more carefully, and validate its own skill pack.
+
+## Why Use This
+
+Codex gets more reliable when it has small, task-specific playbooks instead of
+one giant instruction file. This repository gives Codex a practical operating
+layer for agentic software work:
+
+- choose the right workflow skill before loading a lot of context
+- build compact repo briefs, source inventories, and task packs
+- audit MCP servers, API-to-tool bridges, skill packs, secrets, and installed
+  payload drift before trust expands
+- preserve durable project memory and local wiki pages
+- route OpenAPI specs into narrow, safer tool-surface plans
+- track agent runs, costs, traces, validation, and recurring maintenance loops
+- validate every skill with deterministic helper scripts
+
+## Install
+
+Clone the repository, then install the skill pack into Codex:
+
+```bash
+git clone https://github.com/arnav/codex-agent-skills.git
+cd codex-agent-skills
+scripts/install_to_codex_skills.sh
+```
+
+The installer syncs skills into:
+
+```text
+~/.codex/skills
+```
+
+For a stricter local install that validates first, run:
+
+```bash
+make install
+```
+
+Restart Codex after installation so the new skills are discovered.
+
+## Start Here
+
+Use the router first:
+
+```text
+$codex-supercharge-router Help me choose the right workflow for this repo.
+```
+
+Common entry points:
+
+| Task | Skill |
+|---|---|
+| Choose a workflow | `$codex-supercharge-router` |
+| Shrink context before editing | `$low-token-context` |
+| Understand a new repository | `$repo-intelligence-brief` |
+| Build a local markdown wiki | `$repo-to-wiki` |
+| Review MCP/tool/install risk | `$mcp-safety-review` |
+| Clean MCP config secrets | `$auto-skill-safety-mcp-secret-guard` |
+| Turn OpenAPI into a safer tool plan | `$openapi-to-mcp-skill` |
+| Create or audit skill packs | `$skill-pack-factory`, `$skill-quality-gate` |
+| Run pack maintenance | `$auto-skill-ops-supercharge-maintenance-pass` |
+
+See [SKILL_INDEX.md](SKILL_INDEX.md) for the full skill map.
+
+## Useful Workflows
+
+The pack is meant to be useful in the first 10 minutes. Try these:
+
+```text
+$repo-intelligence-brief Inspect this repo and give me the smallest valuable build.
+```
+
+```text
+$mcp-safety-review Review this MCP server before I install or run anything.
+```
+
+```text
+$openapi-to-mcp-skill Inspect ./openapi.json and design a safe, narrow tool surface.
+```
+
+```text
+$skill-quality-gate Audit this skill pack before I publish it.
+```
+
+See [EXAMPLES.md](EXAMPLES.md) for more copy/paste workflows and expected
+results.
+
+## Repository Layout
+
+```text
+skills/          Installable Codex Agent Skills
+references/      Shared source notes, routing boundaries, and long-form guides
+scripts/         Deterministic validation, audit, inventory, and install helpers
+.codex-plugin/   Codex plugin metadata
+.github/         CI and contribution templates
+```
+
+The public repository should not include private automation memory, local source
+clones, installed copies from `~/.codex/skills`, credentials, or personal logs.
+
+## Validate
+
+Run a lightweight CI-compatible check:
+
+```bash
+make ci
+```
+
+Run the full local maintenance pass:
+
+```bash
+make validate
+```
+
+Run validation and install sync:
+
+```bash
+make install
+```
+
+The validation path checks skill frontmatter, routing references, helper script
+syntax, helper smoke tests, and installed-copy drift after install.
+
+## Discovery
+
+Recommended GitHub repository name:
+
+```text
+codex-agent-skills
+```
+
+Recommended GitHub description:
+
+```text
+Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo intelligence, memory, and AI coding-agent ops.
+```
+
+Recommended topics:
+
+```text
+codex-skills agent-skills agentic-skills ai-agent-skills codex-cli
+openai-codex mcp ai-agents ai-workflows coding-agents agentic-workflow
+skill-md developer-tools workflow-automation context-engineering
+```
+
+See [DISCOVERY.md](DISCOVERY.md) for the publishing checklist.
+
+Prepare a clean upload copy:
+
+```bash
+scripts/prepare_public_repo.sh ../codex-agent-skills-public
+```
+
+## Safety
+
+Treat skills and MCP/tool integrations like code. Review scripts before running
+them, keep credentials out of examples, and run `$mcp-safety-review` before
+trusting fresh MCP servers, generated tool bridges, package installers, or
+account-control automations.
+
+This repository is not affiliated with OpenAI.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
