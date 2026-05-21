@@ -112,12 +112,31 @@ require_match 'package\.json' "$tmp_dir/repo_snapshot.out"
 require_match '^# Approx Token Budget$' "$tmp_dir/token_budget.out"
 require_match 'src/main\.py' "$tmp_dir/token_budget.out"
 
+echo "== sync_public_repo.sh =="
+public_repo="$tmp_dir/public-repo"
+mkdir -p "$public_repo"
+git -C "$public_repo" init > "$tmp_dir/public_git_init.out"
+"$scripts_dir/sync_public_repo.sh" "$public_repo" > "$tmp_dir/public_sync.out"
+require_match '^Dry run: ' "$tmp_dir/public_sync.out"
+require_match 'README\.md' "$tmp_dir/public_sync.out"
+if grep -q 'sources/' "$tmp_dir/public_sync.out"; then
+  fail "public sync dry run included sources directory"
+fi
+
 echo "== sources_inventory.py =="
 sources_dir="$tmp_dir/sources"
 fake_source="$sources_dir/fake-source"
+api_source="$sources_dir/api-source"
+prompt_source="$sources_dir/prompt-source"
 mkdir -p "$fake_source/.git"
+mkdir -p "$api_source/.git"
+mkdir -p "$prompt_source/.git"
 printf 'MIT\n' > "$fake_source/LICENSE"
 printf '# Fake Source\n\nThis repo builds a wiki memory over markdown sources through MCP tools.\n' > "$fake_source/README.md"
+printf 'MIT\n' > "$api_source/LICENSE"
+printf '# API Source\n\nThis repo turns OpenAPI and Swagger specs with operationId values into an agent tool surface.\n' > "$api_source/README.md"
+printf 'MIT\n' > "$prompt_source/LICENSE"
+printf '# Prompt Source\n\nThis repo evaluates prompt optimization algorithms and production traces without shipping reusable agent artifacts.\n' > "$prompt_source/README.md"
 ref_file="$tmp_dir/source-repos.md"
 cat > "$ref_file" <<'EOF'
 # Source Repos
@@ -133,6 +152,8 @@ python3 "$scripts_dir/sources_inventory.py" \
   --ref-file "$ref_file" \
   --write
 require_match 'fake-source' "$ref_file"
+require_match 'api-source' "$ref_file"
+require_match 'prompt-source' "$ref_file"
 require_match 'Sources inventory \(auto-generated\)' "$ref_file"
 
 echo "== source_pattern_matrix.py =="
@@ -153,6 +174,12 @@ python3 "$scripts_dir/source_pattern_matrix.py" \
 require_match '^# Source Pattern Matrix$' "$matrix_ref"
 require_match 'fake-source' "$matrix_ref"
 require_match 'memory/wiki' "$matrix_ref"
+require_match 'api-source' "$matrix_ref"
+require_literal '$openapi-to-mcp-skill' "$matrix_ref"
+require_match 'api tool surface' "$matrix_ref"
+if grep -E '^\| `prompt-source` .*`skill pack`' "$matrix_ref"; then
+  fail "prompt-only source was incorrectly classified as a skill pack"
+fi
 
 echo "== openapi_surface_audit.py =="
 openapi_fixture="$tmp_dir/openapi.json"

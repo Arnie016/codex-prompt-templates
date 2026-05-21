@@ -165,3 +165,11 @@ scripts/prepare_public_repo.sh ../codex-agent-skills-public
 ```
 
 Then inspect the generated copy before upload.
+
+For an existing local public git worktree, preview first and apply only after
+the dry run looks right:
+
+```bash
+make public-dry-run
+make public-sync
+```

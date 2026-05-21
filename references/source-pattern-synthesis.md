@@ -12,35 +12,36 @@ not a trust decision, popularity claim, or license review.
 
 # Source Pattern Matrix
 
-- Scanned (UTC): `2026-05-20T15:21:29Z`
+- Scanned (UTC): `2026-05-20T23:24:26Z`
 - Sources dir: `sources`
 - Method: bounded scan of README, AGENTS, manifests, and top-level docs; no source code executed.
 
 | Source | Top pattern families | First route | Risk notes | Evidence files |
 |---|---|---|---|---|
 | `auto-deep-researcher-24x7` | `cost/token`, `experiment loop`, `skill pack` | `$model-cost-router` | `package install`, `hook/plugin install`, `credential config`, `shell/process control` | `AGENTS.md`, `README.md`, `docs/architecture.md`, `docs/README_CN.md`, `docs/README_JP.md`, `docs/README_KR.md` |
-| `claudetop` | `cost/token`, `experiment loop`, `skill pack` | `$model-cost-router` | `binary/zip install` | `README.md` |
+| `claudetop` | `cost/token`, `experiment loop`, `ops control plane` | `$model-cost-router` | `binary/zip install` | `README.md` |
 | `codealive-mcp` | `skill pack`, `context graph`, `mcp/tools` | `$auto-skill-safety-external-skill-intake` | `package install`, `hook/plugin install`, `shell/process control` | `Dockerfile`, `pyproject.toml`, `README.md` |
 | `future-agi` | `agent reliability`, `cost/token`, `ops control plane` | `$auto-skill-build-agent-reliability-loop` | `package install`, `credential config`, `shell/process control` | `docker-compose.yml`, `package.json`, `README.md` |
 | `llmwiki` | `memory/wiki`, `mcp/tools`, `cost/token` | `$repo-to-wiki` | `package install` | `docker-compose.yml`, `README.md` |
-| `mcpjam-inspector` | `mcp/tools`, `agent reliability`, `skill pack` | `$mcp-safety-review` | `binary/zip install`, `package install`, `credential config`, `shell/process control` | `package.json`, `README.md`, `docs/conversation-export-2025-09-17.md`, `docs/README.md` |
-| `memsearch` | `memory/wiki`, `skill pack`, `cost/token` | `$repo-to-wiki` | `package install`, `hook/plugin install`, `credential config`, `shell/process control` | `pyproject.toml`, `README.md`, `docs/architecture.md`, `docs/cli.md`, `docs/design-philosophy.md`, `docs/faq.md`, `docs/getting-started.md`, `docs/home/comparison.md` |
-| `open-design` | `skill pack`, `ops control plane`, `cost/token` | `$auto-skill-safety-external-skill-intake` | `binary/zip install`, `package install`, `hook/plugin install`, `credential config` | `AGENTS.md`, `package.json`, `README.md`, `docs/adr/0001-centralize-daemon-startup.md`, `docs/agent-adapters.md`, `docs/architecture.md`, `docs/atoms.md`, `docs/blog-indexing-automation.md` |
+| `mcpjam-inspector` | `mcp/tools`, `agent reliability`, `ops control plane` | `$mcp-safety-review` | `binary/zip install`, `package install`, `credential config`, `shell/process control` | `package.json`, `README.md`, `docs/conversation-export-2025-09-17.md`, `docs/README.md` |
+| `memsearch` | `memory/wiki`, `cost/token`, `agent reliability` | `$repo-to-wiki` | `package install`, `hook/plugin install`, `credential config`, `shell/process control` | `pyproject.toml`, `README.md`, `docs/architecture.md`, `docs/cli.md`, `docs/design-philosophy.md`, `docs/faq.md`, `docs/getting-started.md`, `docs/home/comparison.md` |
+| `open-design` | `ops control plane`, `skill pack`, `cost/token` | `$workflow-launchpad` | `binary/zip install`, `package install`, `hook/plugin install`, `credential config` | `AGENTS.md`, `package.json`, `README.md`, `docs/adr/0001-centralize-daemon-startup.md`, `docs/agent-adapters.md`, `docs/architecture.md`, `docs/atoms.md`, `docs/blog-indexing-automation.md` |
 | `roam-code` | `context graph`, `ops control plane`, `memory/wiki` | `$codebase-graph-scout` | `package install`, `hook/plugin install`, `credential config`, `shell/process control` | `AGENTS.md`, `Dockerfile`, `pyproject.toml`, `README.md`, `docs/audit_report_template.md`, `docs/ci-integration.md`, `docs/concepts/caller-metrics.md`, `docs/fresh-install-smoke.md` |
-| `toolcast` | `mcp/tools`, `skill pack`, `ops control plane` | `$mcp-safety-review` | `binary/zip install`, `package install` | `package.json`, `README.md` |
+| `toolcast` | `api tool surface`, `mcp/tools`, `ops control plane` | `$openapi-to-mcp-skill` | `binary/zip install`, `package install` | `package.json`, `README.md` |
 
 ## Family Counts
 
 | Family | Sources matched |
 |---|---:|
-| `skill pack` | 7 |
 | `cost/token` | 6 |
+| `ops control plane` | 6 |
 | `mcp/tools` | 4 |
-| `ops control plane` | 4 |
+| `skill pack` | 3 |
+| `agent reliability` | 3 |
 | `memory/wiki` | 3 |
 | `experiment loop` | 2 |
 | `context graph` | 2 |
-| `agent reliability` | 2 |
+| `api tool surface` | 1 |
 
 ## Use
 
@@ -75,6 +76,7 @@ Existing owner skills already cover most broad families:
 | Context graph and repo maps | `$codebase-graph-scout` |
 | Memory and wiki accumulation | `$agent-memory-ledger`, `$repo-to-wiki`, `$auto-skill-build-memsearch-codex-memory` |
 | MCP/tool safety and conformance | `$mcp-safety-review`, `$mcp-server-lab`, `$auto-skill-build-mcp-conformance-harness` |
+| OpenAPI and Swagger tool surfaces | `$openapi-to-mcp-skill` with `$mcp-safety-review` for credentialed or write-capable execution |
 | Agent evals, traces, and reliability | `$auto-skill-build-agent-reliability-loop`, `$agent-observability` |
 | Bounded experiments | `$experiment-loop-runner` |
 | Skill packs and external prompt supply chain | `$auto-skill-safety-external-skill-intake`, `$skill-pack-factory` |

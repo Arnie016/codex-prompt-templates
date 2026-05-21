@@ -32,7 +32,6 @@ class RiskRule:
 @dataclass
 class SourcePattern:
     name: str
-    path_abs: str
     top_families: list[str]
     route: str
     risk_notes: list[str]
@@ -51,9 +50,14 @@ PATTERN_RULES: tuple[PatternRule, ...] = (
         ("wiki", "memory", "markdown", "citation", "cross-reference", "vault", "reindex", "fts5"),
     ),
     PatternRule(
+        "api tool surface",
+        "$openapi-to-mcp-skill",
+        ("openapi", "swagger", "operationid", "api specification", "api spec", "tool surface"),
+    ),
+    PatternRule(
         "mcp/tools",
         "$mcp-safety-review",
-        ("mcp", "model context protocol", "tool server", "tool call", "openapi", "swagger", "oauth", "conformance"),
+        ("mcp", "model context protocol", "tool server", "tool call", "oauth", "conformance"),
     ),
     PatternRule(
         "agent reliability",
@@ -68,7 +72,23 @@ PATTERN_RULES: tuple[PatternRule, ...] = (
     PatternRule(
         "skill pack",
         "$auto-skill-safety-external-skill-intake",
-        ("skill", "slash command", "hook", "agents.md", "prompt", "installer", "plugin"),
+        (
+            "skill pack",
+            "agent skill",
+            "local skill",
+            "codex local skills",
+            "skill installer",
+            "skill manifest",
+            "skill.md",
+            "slash command",
+            "slash commands",
+            "prompt catalog",
+            "prompt catalogue",
+            "prompt pack",
+            "plugin install",
+            "plugin marketplace",
+            "skills/",
+        ),
     ),
     PatternRule(
         "cost/token",
@@ -78,7 +98,7 @@ PATTERN_RULES: tuple[PatternRule, ...] = (
     PatternRule(
         "ui design system",
         "$open-design-ui-library",
-        ("design system", "design template", "craft", "component", "ui", "playwright", "screenshot"),
+        ("design system", "design template", "component library", "craft", "figma", "visual regression"),
     ),
     PatternRule(
         "ops control plane",
@@ -160,6 +180,13 @@ def route_for(family: str) -> str:
     return "$repo-intelligence-brief"
 
 
+def display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def scan_sources(sources_dir: Path) -> list[SourcePattern]:
     if not sources_dir.is_dir():
         raise SystemExit(f"sources dir not found: {sources_dir}")
@@ -175,7 +202,6 @@ def scan_sources(sources_dir: Path) -> list[SourcePattern]:
         rows.append(
             SourcePattern(
                 name=repo.name,
-                path_abs=str(repo.resolve()),
                 top_families=families,
                 route=route_for(families[0]),
                 risk_notes=risk_notes(combined)[:4],
@@ -196,7 +222,7 @@ def render_matrix(rows: list[SourcePattern], sources_dir: Path) -> str:
     lines.append("# Source Pattern Matrix")
     lines.append("")
     lines.append(f"- Scanned (UTC): `{now}`")
-    lines.append(f"- Sources dir: `{sources_dir.resolve()}`")
+    lines.append(f"- Sources dir: `{display_path(sources_dir)}`")
     lines.append("- Method: bounded scan of README, AGENTS, manifests, and top-level docs; no source code executed.")
     lines.append("")
     lines.append("| Source | Top pattern families | First route | Risk notes | Evidence files |")

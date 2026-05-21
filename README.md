@@ -160,6 +160,13 @@ Prepare a clean upload copy:
 scripts/prepare_public_repo.sh ../codex-agent-skills-public
 ```
 
+Preview or apply a sync into an existing local public git worktree:
+
+```bash
+make public-dry-run
+make public-sync
+```
+
 ## Safety
 
 Treat skills and MCP/tool integrations like code. Review scripts before running

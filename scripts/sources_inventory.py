@@ -19,7 +19,7 @@ INVENTORY_END = "<!-- END SOURCES INVENTORY -->"
 @dataclass(frozen=True)
 class SourceRepo:
     name: str
-    path_abs: str
+    path_display: str
     size_human: str
     remote: str
     repo_slug: str
@@ -83,6 +83,13 @@ def _license_hint(path: str) -> str:
     return ""
 
 
+def _display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def scan_sources(sources_dir: str) -> list[SourceRepo]:
     base = Path(sources_dir)
     if not base.exists() or not base.is_dir():
@@ -103,7 +110,7 @@ def scan_sources(sources_dir: str) -> list[SourceRepo]:
         repos.append(
             SourceRepo(
                 name=entry.name,
-                path_abs=str(entry.resolve()),
+                path_display=_display_path(entry),
                 size_human=_du_h(path),
                 remote=remote,
                 repo_slug=repo_slug,
@@ -115,13 +122,13 @@ def scan_sources(sources_dir: str) -> list[SourceRepo]:
     return repos
 
 
-def render_inventory_md(repos: Iterable[SourceRepo], sources_dir_abs: str) -> str:
+def render_inventory_md(repos: Iterable[SourceRepo], sources_dir_display: str) -> str:
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     lines: list[str] = []
     lines.append("## Sources inventory (auto-generated)")
     lines.append("")
     lines.append(f"- Scanned (UTC): `{now}`")
-    lines.append(f"- Sources dir: `{sources_dir_abs}`")
+    lines.append(f"- Sources dir: `{sources_dir_display}`")
     lines.append("")
     lines.append("| Local path | Remote | Repo | HEAD | Commit (UTC) | Size | License file |")
     lines.append("|---|---|---|---:|---:|---:|---|")
@@ -132,7 +139,7 @@ def render_inventory_md(repos: Iterable[SourceRepo], sources_dir_abs: str) -> st
         commit = f"`{r.head_commit_iso}`" if r.head_commit_iso else ""
         size = f"`{r.size_human}`" if r.size_human else ""
         lic = f"`{r.license_hint}`" if r.license_hint else ""
-        lines.append(f"| `{r.path_abs}` | {remote} | {repo} | {head} | {commit} | {size} | {lic} |")
+        lines.append(f"| `{r.path_display}` | {remote} | {repo} | {head} | {commit} | {size} | {lic} |")
     lines.append("")
     lines.append(
         "Notes: inventory is metadata-only; do not treat it as a trust signal. "
@@ -161,9 +168,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--write", action="store_true", help="Update ref-file in-place instead of printing.")
     args = ap.parse_args(argv)
 
-    sources_dir_abs = str(Path(args.sources_dir).resolve())
+    sources_dir_display = _display_path(Path(args.sources_dir))
     repos = scan_sources(args.sources_dir)
-    block = render_inventory_md(repos, sources_dir_abs)
+    block = render_inventory_md(repos, sources_dir_display)
 
     if not args.write:
         sys.stdout.write(block)

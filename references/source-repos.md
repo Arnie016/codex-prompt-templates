@@ -33,7 +33,7 @@ Safety notes:
 
 ## Sources inventory (auto-generated)
 
-- Scanned (UTC): `2026-05-19T23:10:55Z`
+- Scanned (UTC): `2026-05-20T22:57:29Z`
 - Sources dir: `sources`
 
 | Local path | Remote | Repo | HEAD | Commit (UTC) | Size | License file |
