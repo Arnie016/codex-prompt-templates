@@ -73,6 +73,16 @@ def discover_skills(plugin_root: Path) -> tuple[set[str], list[Finding]]:
         return set(), [Finding("P1", "skills", f"Missing skills dir: {skills_root}")]
 
     skills: set[str] = set()
+    for skill_dir in sorted(path for path in skills_root.iterdir() if path.is_dir()):
+        if not (skill_dir / "SKILL.md").is_file():
+            findings.append(
+                Finding(
+                    "P1",
+                    skill_dir.name,
+                    f"Skill directory is missing SKILL.md: {skill_dir / 'SKILL.md'}",
+                )
+            )
+
     for skill_md in sorted(skills_root.glob("*/SKILL.md")):
         folder_name = skill_md.parent.name
         frontmatter_name = parse_frontmatter_name(skill_md)

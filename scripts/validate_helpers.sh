@@ -93,6 +93,64 @@ python3 "$scripts_dir/plugin_discovery_audit.py" \
 require_match '^Findings: P1=0 P2=0 P3=0$' "$tmp_dir/plugin_discovery.out"
 require_match '^OK$' "$tmp_dir/plugin_discovery.out"
 
+discovery_fixture="$tmp_dir/discovery-plugin"
+mkdir -p "$discovery_fixture/.codex-plugin" \
+  "$discovery_fixture/references" \
+  "$discovery_fixture/skills/codex-supercharge-router" \
+  "$discovery_fixture/skills/empty-skill"
+cat > "$discovery_fixture/SKILL_INDEX.md" <<'EOF'
+# Codex Agent Skills Index
+
+Installed skills:
+
+| Skill | Use for |
+|---|---|
+| `$codex-supercharge-router` | Route workflows |
+
+Routing overlap notes are in:
+
+`references/skill-routing-boundaries.md`
+EOF
+cat > "$discovery_fixture/skills/codex-supercharge-router/SKILL.md" <<'EOF'
+---
+name: codex-supercharge-router
+description: >
+  Route a small plugin fixture. Use when validating plugin discovery audit
+  handling of stale skill directories. Skip outside helper smoke tests.
+---
+
+# Codex Supercharge Router
+
+Use `references/skill-routing-boundaries.md` when routing overlaps.
+Use `$codex-supercharge-router` for this fixture.
+
+## Validation
+
+- The plugin discovery audit reports empty skill directories.
+EOF
+cat > "$discovery_fixture/references/skill-routing-boundaries.md" <<'EOF'
+# Skill Routing Boundaries
+
+Use `$codex-supercharge-router` for the helper fixture.
+EOF
+cat > "$discovery_fixture/.codex-plugin/plugin.json" <<'EOF'
+{
+  "name": "discovery-fixture",
+  "interface": {
+    "defaultPrompt": [
+      "Use $codex-supercharge-router."
+    ]
+  }
+}
+EOF
+if python3 "$scripts_dir/plugin_discovery_audit.py" \
+  --plugin-root "$discovery_fixture" \
+  --strict > "$tmp_dir/plugin_discovery_missing.out" 2>&1; then
+  fail "plugin discovery audit did not reject an empty skill directory"
+fi
+require_match 'Skill directory is missing SKILL\.md: .*empty-skill/SKILL\.md' \
+  "$tmp_dir/plugin_discovery_missing.out"
+
 echo "== derive_memsearch_collection.sh =="
 fixture_root="$tmp_dir/Codex Supercharge Helper Fixture"
 mkdir -p "$fixture_root"
