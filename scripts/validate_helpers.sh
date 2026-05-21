@@ -222,6 +222,84 @@ fi
 require_match 'Clone command points to `https://github\.com/example/missing-pack\.git`' \
   "$tmp_dir/plugin_discovery_publication.out"
 
+metadata_fixture="$tmp_dir/metadata-plugin"
+mkdir -p "$metadata_fixture/.codex-plugin" \
+  "$metadata_fixture/references" \
+  "$metadata_fixture/skills/codex-supercharge-router"
+cat > "$metadata_fixture/SKILL_INDEX.md" <<'EOF'
+# Codex Agent Skills Index
+
+Installed skills:
+
+| Skill | Use for |
+|---|---|
+| `$codex-supercharge-router` | Route workflows |
+
+Routing overlap notes are in:
+
+`references/skill-routing-boundaries.md`
+EOF
+cat > "$metadata_fixture/skills/codex-supercharge-router/SKILL.md" <<'EOF'
+---
+name: codex-supercharge-router
+description: >
+  Route a small metadata fixture. Use when validating public-readiness handling
+  of unpublished manifest URLs. Skip outside helper smoke tests.
+---
+
+# Codex Supercharge Router
+
+Use `references/skill-routing-boundaries.md` when routing overlaps.
+Use `$codex-supercharge-router` for this fixture.
+
+## Validation
+
+- The public-readiness audit reports manifest URLs for repos recorded as 404.
+EOF
+cat > "$metadata_fixture/references/skill-routing-boundaries.md" <<'EOF'
+# Skill Routing Boundaries
+
+Use `$codex-supercharge-router` for the helper fixture.
+EOF
+cat > "$metadata_fixture/references/github-discovery-radar.md" <<'EOF'
+# GitHub Discovery Radar
+
+| Source | Evidence | Decision |
+|---|---|---|
+| GitHub API `repos/example/missing-pack` | Returned HTTP 404 on 2026-05-21 UTC. | Do not publish public metadata links yet. |
+EOF
+cat > "$metadata_fixture/.codex-plugin/plugin.json" <<'EOF'
+{
+  "name": "metadata-fixture",
+  "homepage": "https://github.com/example/missing-pack",
+  "repository": "https://github.com/example/missing-pack",
+  "author": {
+    "name": "Fixture",
+    "url": "https://github.com/example/missing-pack"
+  },
+  "interface": {
+    "websiteURL": "https://github.com/example/missing-pack",
+    "privacyPolicyURL": "https://github.com/example/missing-pack/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/example/missing-pack/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Use $codex-supercharge-router."
+    ]
+  }
+}
+EOF
+python3 "$scripts_dir/plugin_discovery_audit.py" \
+  --plugin-root "$metadata_fixture" \
+  --strict > "$tmp_dir/plugin_discovery_metadata_normal.out"
+require_match '^Findings: P1=0 P2=0 P3=0$' "$tmp_dir/plugin_discovery_metadata_normal.out"
+if python3 "$scripts_dir/plugin_discovery_audit.py" \
+  --plugin-root "$metadata_fixture" \
+  --public-readiness \
+  --strict > "$tmp_dir/plugin_discovery_metadata_public.out" 2>&1; then
+  fail "public-readiness audit did not reject manifest URLs for a repo recorded as 404"
+fi
+require_match 'manifest\.repository: URL points to `https://github\.com/example/missing-pack`' \
+  "$tmp_dir/plugin_discovery_metadata_public.out"
+
 echo "== derive_memsearch_collection.sh =="
 fixture_root="$tmp_dir/Codex Supercharge Helper Fixture"
 mkdir -p "$fixture_root"

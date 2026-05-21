@@ -159,6 +159,9 @@ Before publishing:
 - replace placeholder GitHub URLs
 - do not add live README clone commands until the GitHub repo URL is visible
   and `references/github-discovery-radar.md` has been refreshed
+- run `make public-readiness`; it should pass only after manifest/public
+  metadata URLs point to a GitHub repo that is visible through refreshed
+  evidence
 - confirm no API keys, local tokens, personal email addresses, or private paths
   are present
 - run `make ci` and `make validate`

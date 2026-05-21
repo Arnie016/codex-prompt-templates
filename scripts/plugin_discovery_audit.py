@@ -49,6 +49,14 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Exit nonzero for P2/P3 findings, not only P1 discovery failures.",
     )
+    parser.add_argument(
+        "--public-readiness",
+        action="store_true",
+        help=(
+            "Also audit publication-only surfaces such as manifest URLs that "
+            "point at GitHub repos still recorded as invisible."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -230,7 +238,64 @@ def check_public_clone_claims(plugin_root: Path, findings: list[Finding]) -> Non
                 )
 
 
-def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
+def github_repo_from_url(value: object) -> str:
+    if not isinstance(value, str):
+        return ""
+    match = re.search(
+        r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)",
+        value,
+    )
+    if not match:
+        return ""
+    repo = match.group(2)
+    if repo.endswith(".git"):
+        repo = repo[:-4]
+    return f"{match.group(1)}/{repo}".lower()
+
+
+def check_public_metadata_claims(
+    *, plugin_root: Path, manifest: dict, findings: list[Finding]
+) -> None:
+    """Catch release metadata that points to a repo the radar still marks 404."""
+    invisible_repos = github_radar_404_repos(plugin_root)
+    if not invisible_repos:
+        return
+
+    manifest_fields = [
+        ("manifest.homepage", manifest.get("homepage")),
+        ("manifest.repository", manifest.get("repository")),
+        ("manifest.author.url", manifest.get("author", {}).get("url")),
+        (
+            "manifest.interface.websiteURL",
+            manifest.get("interface", {}).get("websiteURL"),
+        ),
+        (
+            "manifest.interface.privacyPolicyURL",
+            manifest.get("interface", {}).get("privacyPolicyURL"),
+        ),
+        (
+            "manifest.interface.termsOfServiceURL",
+            manifest.get("interface", {}).get("termsOfServiceURL"),
+        ),
+    ]
+
+    for surface, value in manifest_fields:
+        repo_id = github_repo_from_url(value)
+        if repo_id in invisible_repos:
+            findings.append(
+                Finding(
+                    "P2",
+                    surface,
+                    f"URL points to `https://github.com/{repo_id}`, but "
+                    "`references/github-discovery-radar.md` records that repo "
+                    "as HTTP 404. Refresh the radar after publication or "
+                    "replace the release metadata URL before claiming the "
+                    "export is public-ready.",
+                )
+            )
+
+
+def audit(plugin_root: Path, public_readiness: bool = False) -> tuple[set[str], list[Finding]]:
     findings: list[Finding] = []
     skills, skill_findings = discover_skills(plugin_root)
     findings.extend(skill_findings)
@@ -339,6 +404,12 @@ def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
 
     check_skill_count_claims(plugin_root=plugin_root, skills=skills, findings=findings)
     check_public_clone_claims(plugin_root=plugin_root, findings=findings)
+    if public_readiness:
+        check_public_metadata_claims(
+            plugin_root=plugin_root,
+            manifest=manifest,
+            findings=findings,
+        )
 
     return skills, findings
 
@@ -363,7 +434,7 @@ def print_report(plugin_root: Path, skills: set[str], findings: list[Finding]) -
 def main() -> int:
     args = parse_args()
     plugin_root = Path(args.plugin_root).resolve()
-    skills, findings = audit(plugin_root)
+    skills, findings = audit(plugin_root, public_readiness=args.public_readiness)
     print_report(plugin_root, skills, findings)
 
     if any(f.priority == "P1" for f in findings):

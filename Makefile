@@ -1,4 +1,4 @@
-.PHONY: help audit ci validate install install-direct public-dry-run public-sync clean
+.PHONY: help audit ci validate install install-direct public-readiness public-dry-run public-sync clean
 .DEFAULT_GOAL := help
 
 SUPERCHARGE_PLUGIN ?= .
@@ -14,6 +14,7 @@ help:
 	@echo "  make validate   # full maintenance pass (audit + helpers + quick_validate)"
 	@echo "  make install    # validate + sync to $$HOME/.codex/skills"
 	@echo "  make install-direct # sync skills without quick_validate.py"
+	@echo "  make public-readiness # check publication metadata against dated GitHub evidence"
 	@echo "  make public-dry-run # preview sync to ../codex-agent-skills-public"
 	@echo "  make public-sync # apply sync to ../codex-agent-skills-public"
 	@echo
@@ -37,6 +38,9 @@ install:
 
 install-direct:
 	@$(SUPERCHARGE_PLUGIN)/scripts/install_to_codex_skills.sh
+
+public-readiness:
+	@python3 $(SUPERCHARGE_PLUGIN)/scripts/plugin_discovery_audit.py --plugin-root $(SUPERCHARGE_PLUGIN) --public-readiness --strict
 
 public-dry-run:
 	@$(SUPERCHARGE_PLUGIN)/scripts/sync_public_repo.sh $(PUBLIC_REPO)

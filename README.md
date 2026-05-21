@@ -125,6 +125,13 @@ Run validation and install sync:
 make install
 ```
 
+Before treating the public export as release-ready, check publication metadata
+against the dated GitHub evidence:
+
+```bash
+make public-readiness
+```
+
 The validation path checks skill frontmatter, routing references, helper script
 syntax, helper smoke tests, and installed-copy drift after install.
 
@@ -161,6 +168,7 @@ scripts/prepare_public_repo.sh ../codex-agent-skills-public
 Preview or apply a sync into an existing local public git worktree:
 
 ```bash
+make public-readiness
 make public-dry-run
 make public-sync
 ```
