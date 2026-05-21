@@ -19,6 +19,12 @@ from pathlib import Path
 SKILL_REF_RE = re.compile(r"\$([a-z0-9][a-z0-9-]*)\b")
 REFERENCE_RE = re.compile(r"references/[A-Za-z0-9._/-]+\.md")
 CODEX_SKILL_COUNT_RE = re.compile(r"\b(\d+)\s+Codex skills\b")
+GITHUB_CLONE_RE = re.compile(
+    r"^\s*git\s+clone\s+(?:[^\s]+\s+)*"
+    r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:\s|$)",
+    re.MULTILINE,
+)
+GITHUB_RADAR_REPO_RE = re.compile(r"`repos/([^`]+)`")
 
 
 @dataclass(frozen=True)
@@ -177,6 +183,53 @@ def check_skill_count_claims(
                 )
 
 
+def github_radar_404_repos(plugin_root: Path) -> set[str]:
+    """Return owner/repo values currently recorded as invisible in the radar ref."""
+    radar_path = plugin_root / "references" / "github-discovery-radar.md"
+    if not radar_path.is_file():
+        return set()
+
+    invisible: set[str] = set()
+    for line in radar_path.read_text(encoding="utf-8").splitlines():
+        if "Returned HTTP 404" not in line:
+            continue
+        match = GITHUB_RADAR_REPO_RE.search(line)
+        if match:
+            invisible.add(match.group(1).strip().lower())
+    return invisible
+
+
+def check_public_clone_claims(plugin_root: Path, findings: list[Finding]) -> None:
+    """Prevent live clone commands for repos the dated radar still marks 404."""
+    invisible_repos = github_radar_404_repos(plugin_root)
+    if not invisible_repos:
+        return
+
+    candidate_files = [
+        plugin_root / "README.md",
+        plugin_root / "DISCOVERY.md",
+        plugin_root / "EXAMPLES.md",
+    ]
+    for path in candidate_files:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for match in GITHUB_CLONE_RE.finditer(text):
+            repo_id = f"{match.group(1)}/{match.group(2)}".lower()
+            if repo_id in invisible_repos:
+                findings.append(
+                    Finding(
+                        "P2",
+                        path.name,
+                        "Clone command points to "
+                        f"`https://github.com/{repo_id}.git`, but "
+                        "`references/github-discovery-radar.md` records that "
+                        "repo as HTTP 404. Refresh the radar or remove the live "
+                        "clone instruction.",
+                    )
+                )
+
+
 def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
     findings: list[Finding] = []
     skills, skill_findings = discover_skills(plugin_root)
@@ -285,6 +338,7 @@ def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
         )
 
     check_skill_count_claims(plugin_root=plugin_root, skills=skills, findings=findings)
+    check_public_clone_claims(plugin_root=plugin_root, findings=findings)
 
     return skills, findings
 

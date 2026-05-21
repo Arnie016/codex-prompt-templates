@@ -25,11 +25,9 @@ layer for agentic software work:
 
 ## Install
 
-Clone the repository, then install the skill pack into Codex:
+From a local checkout of this repository, install the skill pack into Codex:
 
 ```bash
-git clone https://github.com/arnav/codex-agent-skills.git
-cd codex-agent-skills
 scripts/install_to_codex_skills.sh
 ```
 

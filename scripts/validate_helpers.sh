@@ -151,6 +151,77 @@ fi
 require_match 'Skill directory is missing SKILL\.md: .*empty-skill/SKILL\.md' \
   "$tmp_dir/plugin_discovery_missing.out"
 
+publication_fixture="$tmp_dir/publication-plugin"
+mkdir -p "$publication_fixture/.codex-plugin" \
+  "$publication_fixture/references" \
+  "$publication_fixture/skills/codex-supercharge-router"
+cat > "$publication_fixture/SKILL_INDEX.md" <<'EOF'
+# Codex Agent Skills Index
+
+Installed skills:
+
+| Skill | Use for |
+|---|---|
+| `$codex-supercharge-router` | Route workflows |
+
+Routing overlap notes are in:
+
+`references/skill-routing-boundaries.md`
+EOF
+cat > "$publication_fixture/README.md" <<'EOF'
+# Publication Fixture
+
+```bash
+git clone https://github.com/example/missing-pack.git
+```
+EOF
+cat > "$publication_fixture/skills/codex-supercharge-router/SKILL.md" <<'EOF'
+---
+name: codex-supercharge-router
+description: >
+  Route a small publication fixture. Use when validating plugin discovery audit
+  handling of public clone commands. Skip outside helper smoke tests.
+---
+
+# Codex Supercharge Router
+
+Use `references/skill-routing-boundaries.md` when routing overlaps.
+Use `$codex-supercharge-router` for this fixture.
+
+## Validation
+
+- The plugin discovery audit reports clone commands for repos recorded as 404.
+EOF
+cat > "$publication_fixture/references/skill-routing-boundaries.md" <<'EOF'
+# Skill Routing Boundaries
+
+Use `$codex-supercharge-router` for the helper fixture.
+EOF
+cat > "$publication_fixture/references/github-discovery-radar.md" <<'EOF'
+# GitHub Discovery Radar
+
+| Source | Evidence | Decision |
+|---|---|---|
+| GitHub API `repos/example/missing-pack` | Returned HTTP 404 on 2026-05-21 UTC. | Do not publish live clone instructions yet. |
+EOF
+cat > "$publication_fixture/.codex-plugin/plugin.json" <<'EOF'
+{
+  "name": "publication-fixture",
+  "interface": {
+    "defaultPrompt": [
+      "Use $codex-supercharge-router."
+    ]
+  }
+}
+EOF
+if python3 "$scripts_dir/plugin_discovery_audit.py" \
+  --plugin-root "$publication_fixture" \
+  --strict > "$tmp_dir/plugin_discovery_publication.out" 2>&1; then
+  fail "plugin discovery audit did not reject a live clone command for a repo recorded as 404"
+fi
+require_match 'Clone command points to `https://github\.com/example/missing-pack\.git`' \
+  "$tmp_dir/plugin_discovery_publication.out"
+
 echo "== derive_memsearch_collection.sh =="
 fixture_root="$tmp_dir/Codex Supercharge Helper Fixture"
 mkdir -p "$fixture_root"

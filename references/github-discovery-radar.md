@@ -3,7 +3,8 @@
 Purpose: preserve dated evidence for public discovery, trend, and popularity
 claims about the Codex Agent Skills pack and the broader agent-skill ecosystem.
 
-Last reviewed: 2026-05-21 UTC.
+Last reviewed: 2026-05-21 UTC. Candidate public repo URL rechecked
+2026-05-21T11:58:00Z.
 
 ## Sources Checked
 
@@ -13,7 +14,7 @@ Last reviewed: 2026-05-21 UTC.
 | GitHub repository topics docs | `https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics` says topics help users explore repositories in a subject area and find related repositories. | Verified: GitHub topics are worth setting after public repo creation. |
 | GitHub repository search docs | `https://github.com/github/docs/blob/main/content/search-github/searching-on-github/searching-for-repositories.md` documents `in:readme`, `in:topics`, `stars:`, `pushed:`, and `topic:` qualifiers. | Verified: use structured queries for discovery checks. |
 | `https://github.com/openai/skills` and GitHub API `repos/openai/skills` | API returned `openai/skills`, 19,722 stars, 1,306 forks, created `2025-11-25T06:25:42Z`, updated `2026-05-21T06:39:57Z`, pushed `2026-05-20T20:51:03Z`; GitHub page showed the repo as a Codex skills catalog. | Verified: official skills catalog is a strong ecosystem anchor, not social proof for this pack. |
-| GitHub API `repos/arnav/codex-agent-skills` | Returned HTTP 404 on 2026-05-21 UTC. | Verified: the candidate public URL was not visible through unauthenticated GitHub API at review time; do not claim public stars, forks, installs, or topic presence yet. |
+| GitHub API `repos/arnav/codex-agent-skills` | Returned HTTP 404 on 2026-05-21 UTC; `git ls-remote https://github.com/arnav/codex-agent-skills.git HEAD` also reported repository not found at 2026-05-21T11:58:00Z. | Verified: the candidate public URL was not visible through unauthenticated GitHub API or Git remote lookup at review time; do not publish live clone instructions or claim public stars, forks, installs, or topic presence yet. |
 
 ## Search Checks
 
@@ -36,7 +37,7 @@ claims.
   `OpenAI Codex`, `MCP`, `SKILL.md`, and `agentic workflow`, but use them as
   accurate descriptors rather than hype.
 - Before publishing or announcing, verify the actual GitHub repo URL, topics,
-  README first screen, CI badge, license, and scrubbed export.
+  README first screen, clone command, CI badge, license, and scrubbed export.
 - Do not claim "official", "best", "largest", "trending", install counts, or
   token savings without dated evidence.
 - Treat external skill-pack, MCP, hook, or installer repos as inspiration-only

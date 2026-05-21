@@ -157,6 +157,8 @@ Before publishing:
 - remove `__pycache__/`, `.pyc`, generated reports, temp files
 - verify the MIT license is acceptable for this release
 - replace placeholder GitHub URLs
+- do not add live README clone commands until the GitHub repo URL is visible
+  and `references/github-discovery-radar.md` has been refreshed
 - confirm no API keys, local tokens, personal email addresses, or private paths
   are present
 - run `make ci` and `make validate`
