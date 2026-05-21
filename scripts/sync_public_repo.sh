@@ -9,8 +9,9 @@ Usage:
   scripts/sync_public_repo.sh [--apply] [--allow-dirty] <destination>
 
 Default mode is a dry run. Use --apply to copy files. The sync preserves the
-destination .git directory, excludes private/local artifacts, and deletes stale
-tracked payload files only during --apply so the destination mirrors this pack.
+destination .git directory, excludes private/local artifacts, prunes generated
+cache files, and deletes stale tracked payload files only during --apply so the
+destination mirrors this pack.
 
 The destination must already exist and must be a git worktree unless
 --allow-dirty is used with a deliberate non-clean target.
@@ -132,3 +133,9 @@ else
 fi
 
 rsync "${rsync_args[@]}" "$plugin_dir/" "$dest_abs/"
+
+if [ "$mode" = "apply" ]; then
+  find "$dest_abs" -path "$dest_abs/.git" -prune -o -name '.DS_Store' -type f -delete
+  find "$dest_abs" -path "$dest_abs/.git" -prune -o -name '__pycache__' -type d -prune -exec rm -rf {} +
+  find "$dest_abs" -path "$dest_abs/.git" -prune -o \( -name '*.pyc' -o -name '*.pyo' \) -type f -delete
+fi

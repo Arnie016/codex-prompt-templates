@@ -371,11 +371,17 @@ echo "== sync_public_repo.sh =="
 public_repo="$tmp_dir/public-repo"
 mkdir -p "$public_repo"
 git -C "$public_repo" init > "$tmp_dir/public_git_init.out"
+mkdir -p "$public_repo/scripts/__pycache__"
+printf 'bytecode\n' > "$public_repo/scripts/__pycache__/stale.pyc"
 "$scripts_dir/sync_public_repo.sh" "$public_repo" > "$tmp_dir/public_sync.out"
 require_match '^Dry run: ' "$tmp_dir/public_sync.out"
 require_match 'README\.md' "$tmp_dir/public_sync.out"
 if grep -q 'sources/' "$tmp_dir/public_sync.out"; then
   fail "public sync dry run included sources directory"
+fi
+"$scripts_dir/sync_public_repo.sh" --apply --allow-dirty "$public_repo" > "$tmp_dir/public_sync_apply.out"
+if find "$public_repo" \( -path '*/__pycache__/*' -o -name '*.pyc' -o -name '*.pyo' \) -print | grep -q .; then
+  fail "public sync apply left generated Python bytecode/cache files"
 fi
 
 echo "== sources_inventory.py =="
@@ -538,6 +544,9 @@ require_match 'No non-ok artifacts' "$feedback_runs/supercharge-status.md"
 
 echo "== install path rewrite smoke =="
 install_dest="$tmp_dir/installed-skills"
+mkdir -p "$install_dest/auto-skill-build-memsearch-codex-memory/scripts/__pycache__"
+printf 'stale\n' > "$install_dest/auto-skill-build-memsearch-codex-memory/scripts/stale.txt"
+printf 'bytecode\n' > "$install_dest/auto-skill-build-memsearch-codex-memory/scripts/__pycache__/stale.pyc"
 CODEX_SKILLS_DIR="$install_dest" "$scripts_dir/install_to_codex_skills.sh" > "$tmp_dir/install.out"
 installed_memsearch="$install_dest/auto-skill-build-memsearch-codex-memory/SKILL.md"
 [ -f "$installed_memsearch" ] || fail "installed memsearch skill missing"
@@ -553,6 +562,12 @@ require_match 'SUPERCHARGE_PLUGIN="\$\{SUPERCHARGE_PLUGIN:-plugins/codex-superch
 require_match 'scripts/installed_drift\.py' "$installed_drift"
 if grep -Eq '(^|[[:space:]])scripts/(maintenance_pass|install_to_codex_skills)\.sh' "$installed_maintenance" "$installed_drift"; then
   fail "pack-maintenance command was rewritten to an installed-copy scripts path"
+fi
+if [ -e "$install_dest/auto-skill-build-memsearch-codex-memory/scripts/stale.txt" ]; then
+  fail "install sync did not prune stale installed script files"
+fi
+if find "$install_dest" \( -path '*/__pycache__/*' -o -name '*.pyc' -o -name '*.pyo' \) -print | grep -q .; then
+  fail "install sync copied generated Python bytecode/cache files"
 fi
 python3 "$scripts_dir/installed_drift.py" \
   --plugin-root "$plugin_dir" \
