@@ -30,6 +30,7 @@ Installed skills:
 | `$auto-skill-ops-supercharge-maintenance-pass` | Run skill audit + validation + optional install sync |
 | `$auto-skill-build-memsearch-codex-memory` | On-demand semantic recall from `.memsearch/memory/` via memsearch |
 | `$auto-skill-build-agent-run-ledger-dashboard` | Append + summarize a local `.agent-runs/runs.jsonl` run ledger |
+| `$auto-skill-build-supercharge-feedback-loop` | Grade Supercharge artifacts and write local feedback handoffs |
 | `$auto-skill-build-sources-inventory` | Refresh a metadata-only inventory of local `sources/` clones |
 | `$auto-skill-build-source-pattern-synthesis` | Cluster multiple `sources/` clones into workflow families before building skills |
 | `$auto-skill-trend-github-discovery-radar` | Verify GitHub trend, topic, star, and public-discovery claims before using them |
@@ -53,6 +54,10 @@ Cross-repo source pattern synthesis notes are in:
 Workflow control-plane launch notes are in:
 
 `references/workflow-control-plane.md`
+
+Closed-loop feedback handoff notes are in:
+
+`references/supercharge-feedback-loop.md`
 
 OpenDesign UI routing and source-system notes are in:
 

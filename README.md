@@ -65,6 +65,7 @@ Common entry points:
 | Clean MCP config secrets | `$auto-skill-safety-mcp-secret-guard` |
 | Turn OpenAPI into a safer tool plan | `$openapi-to-mcp-skill` |
 | Create or audit skill packs | `$skill-pack-factory`, `$skill-quality-gate` |
+| Grade Supercharge edits | `$auto-skill-build-supercharge-feedback-loop` |
 | Run pack maintenance | `$auto-skill-ops-supercharge-maintenance-pass` |
 
 See [SKILL_INDEX.md](SKILL_INDEX.md) for the full skill map.
@@ -123,6 +124,12 @@ Run validation and install sync:
 
 ```bash
 make install
+```
+
+Refresh local feedback status after pack edits:
+
+```bash
+make feedback
 ```
 
 Before treating the public export as release-ready, check publication metadata

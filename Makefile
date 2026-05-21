@@ -1,4 +1,4 @@
-.PHONY: help audit ci validate install install-direct public-readiness public-dry-run public-sync clean
+.PHONY: help audit ci validate install install-direct feedback public-readiness public-dry-run public-sync clean
 .DEFAULT_GOAL := help
 
 SUPERCHARGE_PLUGIN ?= .
@@ -14,6 +14,7 @@ help:
 	@echo "  make validate   # full maintenance pass (audit + helpers + quick_validate)"
 	@echo "  make install    # validate + sync to $$HOME/.codex/skills"
 	@echo "  make install-direct # sync skills without quick_validate.py"
+	@echo "  make feedback   # grade pack artifacts and refresh local feedback status"
 	@echo "  make public-readiness # check publication metadata against dated GitHub evidence"
 	@echo "  make public-dry-run # preview sync to ../codex-agent-skills-public"
 	@echo "  make public-sync # apply sync to ../codex-agent-skills-public"
@@ -38,6 +39,9 @@ install:
 
 install-direct:
 	@$(SUPERCHARGE_PLUGIN)/scripts/install_to_codex_skills.sh
+
+feedback:
+	@python3 $(SUPERCHARGE_PLUGIN)/scripts/supercharge_feedback.py evaluate --plugin-root $(SUPERCHARGE_PLUGIN) --task "Codex Supercharge feedback sweep" --action evaluated --command "make feedback"
 
 public-readiness:
 	@python3 $(SUPERCHARGE_PLUGIN)/scripts/plugin_discovery_audit.py --plugin-root $(SUPERCHARGE_PLUGIN) --public-readiness --strict

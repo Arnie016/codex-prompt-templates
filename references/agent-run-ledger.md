@@ -9,6 +9,9 @@ depending on proprietary telemetry formats.
 ```text
 .agent-runs/
   runs.jsonl
+  supercharge-feedback.jsonl
+  supercharge-status.md
+  evals.md
 ```
 
 ## Entry schema (JSONL)
@@ -38,4 +41,8 @@ Each line is a standalone JSON object:
 
 - Append: `plugins/codex-supercharge/scripts/agent_runs_append.py`
 - Report: `plugins/codex-supercharge/scripts/agent_runs_report.py`
+- Supercharge artifact feedback:
+  `plugins/codex-supercharge/scripts/supercharge_feedback.py`
 
+Use `supercharge_feedback.py` only for Codex Supercharge pack artifacts. Keep
+general repo work in `runs.jsonl`.

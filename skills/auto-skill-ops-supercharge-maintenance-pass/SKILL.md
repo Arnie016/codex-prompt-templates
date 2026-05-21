@@ -44,6 +44,12 @@ Use this after adding/modifying skills, references, or scripts in
    make install
    ```
 
+3. After meaningful Supercharge edits, refresh local feedback state:
+
+   ```bash
+   make feedback
+   ```
+
 ## Notes
 
 - `maintenance_pass.sh` runs:
@@ -53,6 +59,8 @@ Use this after adding/modifying skills, references, or scripts in
   - `quick_validate.py` for each skill folder
   - (optional) `$SUPERCHARGE_PLUGIN/scripts/install_to_codex_skills.sh`
   - (optional) `$SUPERCHARGE_PLUGIN/scripts/installed_drift.py` after install
+- `make feedback` appends a local `.agent-runs/supercharge-feedback.jsonl`
+  batch and refreshes `.agent-runs/supercharge-status.md` for future sessions.
 - If `quick_validate.py` is missing, install/restore the system `skill-creator`
   skill or set `QUICK_VALIDATE_PY` to its path.
 

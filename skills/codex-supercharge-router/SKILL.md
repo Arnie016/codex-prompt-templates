@@ -30,6 +30,7 @@ one support skill.
 | "Ship a reliable agent workflow" | `$auto-skill-build-agent-reliability-loop` | `$agent-observability` |
 | "Track local agent runs/costs" | `$agent-observability` | `$model-cost-router` |
 | "Append or review recent run history" | `$auto-skill-build-agent-run-ledger-dashboard` | `$agent-observability` |
+| "Grade Supercharge edits or share status" | `$auto-skill-build-supercharge-feedback-loop` | `$agent-observability` |
 | "Run bounded iterative experiments" | `$experiment-loop-runner` | `$agent-memory-ledger` |
 | "Choose model tier or cost route" | `$model-cost-router` | `$low-token-context` |
 | "Import third-party skill/prompt pack" | `$auto-skill-safety-external-skill-intake` | `$skill-quality-gate` |
@@ -68,6 +69,9 @@ one support skill.
   commands, or multi-agent leases, use `$workflow-launchpad` before starting
   processes. Add `$mcp-safety-review` only when the control surface exposes
   side-effecting tools or credentials.
+- If the task creates, edits, reviews, grades, or validates Codex Supercharge
+  artifacts, append a `$auto-skill-build-supercharge-feedback-loop` batch so
+  future sessions and automations can see the latest state.
 - If the task turns an OpenAPI/Swagger spec into tools, use
   `$openapi-to-mcp-skill` for the surface plan. Add `$mcp-safety-review` before
   serving or installing any generated bridge when credentials, writes,
@@ -95,6 +99,8 @@ Read `references/github-discovery-radar.md` when claims depend on current
 GitHub evidence, public repo status, stars, topics, or trend positioning.
 Read `references/workflow-control-plane.md` when launching daemon, worker,
 status/log, task API, or multi-agent coordination workflows.
+Read `references/supercharge-feedback-loop.md` before continuing prior Codex
+Supercharge artifact work or handing status to subagents/automations.
 Read `references/openapi-tool-surface.md` when converting API specs into MCP or
 agent tool surfaces.
 Read `references/open-design-ui-library.md` when selecting UI systems,

@@ -45,6 +45,7 @@
       "Use $low-token-context to prepare a compact task pack.",
       "Use $open-design-ui-library for frontend/UI design work before inventing new visual systems.",
       "Use $automation-skill-forge when an automation run should produce a named reusable skill.",
+      "Use $auto-skill-build-supercharge-feedback-loop after creating, editing, reviewing, grading, or validating Codex Supercharge artifacts.",
       "Use $mcp-safety-review before $mcp-server-lab when an MCP server, tool, install script, or credential boundary is untrusted."
     ],
     "brandColor": "#2563EB"

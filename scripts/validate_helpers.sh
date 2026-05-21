@@ -466,6 +466,28 @@ python3 "$scripts_dir/agent_runs_report.py" \
 require_match '^Total runs: 1$' "$tmp_dir/agent_report.out"
 require_match 'helper validation' "$tmp_dir/agent_report.out"
 
+echo "== supercharge feedback helper =="
+feedback_runs="$tmp_dir/supercharge-feedback"
+python3 "$scripts_dir/supercharge_feedback.py" evaluate \
+  --plugin-root "$plugin_dir" \
+  --runs-dir "$feedback_runs" \
+  --task "helper validation feedback" \
+  --action validated \
+  --artifact "$plugin_dir/skills/auto-skill-build-supercharge-feedback-loop/SKILL.md" \
+  --artifact "$scripts_dir/supercharge_feedback.py" \
+  --command "scripts/validate_helpers.sh" \
+  --note "smoke" \
+  --fail-under 80 > "$tmp_dir/supercharge_feedback.out"
+require_match '^Feedback: .*supercharge-feedback\.jsonl$' "$tmp_dir/supercharge_feedback.out"
+require_match '^Artifacts: 2$' "$tmp_dir/supercharge_feedback.out"
+require_match '^Average score: ' "$tmp_dir/supercharge_feedback.out"
+python3 "$scripts_dir/supercharge_feedback.py" report \
+  --runs-dir "$feedback_runs" \
+  --last 1 > "$tmp_dir/supercharge_feedback_report.out"
+require_match '^Total batches: 1$' "$tmp_dir/supercharge_feedback_report.out"
+require_match 'helper validation feedback' "$tmp_dir/supercharge_feedback_report.out"
+require_match 'No non-ok artifacts' "$feedback_runs/supercharge-status.md"
+
 echo "== install path rewrite smoke =="
 install_dest="$tmp_dir/installed-skills"
 CODEX_SKILLS_DIR="$install_dest" "$scripts_dir/install_to_codex_skills.sh" > "$tmp_dir/install.out"

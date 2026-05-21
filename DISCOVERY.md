@@ -142,7 +142,7 @@ v0.1.0 - Codex Agent Skills
 
 Release notes:
 
-- 29 Codex skills
+- 30 Codex skills
 - shared references and helper scripts
 - install sync to `~/.codex/skills`
 - skill audit, discovery audit, helper validation, installed-drift check

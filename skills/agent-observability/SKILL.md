@@ -60,6 +60,10 @@ gateway routing, or production guardrails. Use local ledgers for personal workfl
 For appending or summarizing `.agent-runs/runs.jsonl`, use
 `$auto-skill-build-agent-run-ledger-dashboard`.
 
+For Codex Supercharge artifact grades and subagent/automation handoff status,
+use `$auto-skill-build-supercharge-feedback-loop`; it writes a separate local
+feedback stream under `plugins/codex-supercharge/.agent-runs/`.
+
 ## Validation
 
 - Each tracked run has a task, status, commands/tests, and outcome.

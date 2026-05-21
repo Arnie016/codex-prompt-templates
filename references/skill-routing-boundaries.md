@@ -15,6 +15,7 @@ guardrails, MCP, or safety and more than one skill looks plausible.
 | Broad "which workflow should I use?" prompt | `$codex-supercharge-router` | Chooses the workflow before loading more context |
 | New repo/day with daemons, workers, queues, sidecars, status/log commands, task APIs, or multi-agent leases | `$workflow-launchpad` | Defines the command/state/lifecycle/status/verification contract before execution |
 | Local run ledger, task history, or recent work dashboard | `$auto-skill-build-agent-run-ledger-dashboard` | Appends/summarizes `.agent-runs/runs.jsonl` |
+| Codex Supercharge artifact grades, edit feedback, subagent handoff, or automation status | `$auto-skill-build-supercharge-feedback-loop` | Appends local graded feedback and refreshes `.agent-runs/supercharge-status.md` |
 | Lightweight run/eval/cost tracking for personal Codex work | `$agent-observability` | Tracks local outcomes without a production gateway |
 | Production agent release with traces, eval groups, guardrails, budgets, shadow traffic, or gateway policy | `$auto-skill-build-agent-reliability-loop` | Owns closed-loop production reliability |
 | One bounded benchmark or iterative experiment | `$experiment-loop-runner` | Controls think/execute/verify/reflect cycles |
@@ -66,6 +67,10 @@ guardrails, MCP, or safety and more than one skill looks plausible.
 - Experiments are bounded. Use `$experiment-loop-runner` for repeated trials
   with stop conditions. Use the reliability loop when experiments feed release
   gates, guardrails, or shadow/canary traffic.
+- Feedback handoff is pack-local. Use
+  `$auto-skill-build-supercharge-feedback-loop` after Supercharge artifact
+  changes; use `$agent-observability` for general repo run history and
+  `$auto-skill-build-agent-reliability-loop` for production agent traces.
 
 ## Audit Notes
 
