@@ -18,6 +18,7 @@ from pathlib import Path
 
 SKILL_REF_RE = re.compile(r"\$([a-z0-9][a-z0-9-]*)\b")
 REFERENCE_RE = re.compile(r"references/[A-Za-z0-9._/-]+\.md")
+CODEX_SKILL_COUNT_RE = re.compile(r"\b(\d+)\s+Codex skills\b")
 
 
 @dataclass(frozen=True)
@@ -139,6 +140,33 @@ def load_manifest(plugin_root: Path, findings: list[Finding]) -> dict:
         return {}
 
 
+def check_skill_count_claims(
+    *, plugin_root: Path, skills: set[str], findings: list[Finding]
+) -> None:
+    """Catch stale public-release copy like `28 Codex skills` after skill growth."""
+    expected = len(skills)
+    candidate_files = [
+        plugin_root / "README.md",
+        plugin_root / "DISCOVERY.md",
+        plugin_root / "EXAMPLES.md",
+    ]
+
+    for path in candidate_files:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for match in CODEX_SKILL_COUNT_RE.finditer(text):
+            claimed = int(match.group(1))
+            if claimed != expected:
+                findings.append(
+                    Finding(
+                        "P2",
+                        path.name,
+                        f"Claims `{claimed} Codex skills`, but discovered {expected}.",
+                    )
+                )
+
+
 def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
     findings: list[Finding] = []
     skills, skill_findings = discover_skills(plugin_root)
@@ -245,6 +273,8 @@ def audit(plugin_root: Path) -> tuple[set[str], list[Finding]]:
                 "Mentions `$mcp-server-lab` without `$mcp-safety-review`.",
             )
         )
+
+    check_skill_count_claims(plugin_root=plugin_root, skills=skills, findings=findings)
 
     return skills, findings
 
