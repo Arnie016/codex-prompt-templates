@@ -37,6 +37,7 @@ one support skill.
 | "Audit my skill/plugin pack" | `$skill-quality-gate` | `$low-token-context` |
 | "Clone fresh repos safely" | `$sandbox-source-intake` | `$repo-intelligence-brief` |
 | "Synthesize patterns across cloned repos" | `$auto-skill-build-source-pattern-synthesis` | `$skill-pack-factory` |
+| "Verify GitHub trend or discovery claims" | `$auto-skill-trend-github-discovery-radar` | `$sandbox-source-intake` |
 | "Set up a day/week workflow" | `$workflow-launchpad` | `$agent-memory-ledger` |
 | "Set up daemon/status/worker control" | `$workflow-launchpad` | `$mcp-safety-review` |
 
@@ -60,6 +61,9 @@ one support skill.
 - If the task compares multiple local source clones before deciding what to
   build, use `$auto-skill-build-source-pattern-synthesis` before
   `$skill-pack-factory`.
+- If the task uses current popularity, trend, stars, topics, "latest", or public
+  launch/discoverability claims, use `$auto-skill-trend-github-discovery-radar`
+  before writing README, marketplace, or skill-generation conclusions.
 - If the task has daemons, workers, queues, sidecars, task APIs, status/log
   commands, or multi-agent leases, use `$workflow-launchpad` before starting
   processes. Add `$mcp-safety-review` only when the control surface exposes
@@ -87,6 +91,8 @@ one support skill.
 
 Read `references/source-repos.md` when you need the cloned source inventory.
 Read `references/source-pattern-synthesis.md` when comparing source patterns.
+Read `references/github-discovery-radar.md` when claims depend on current
+GitHub evidence, public repo status, stars, topics, or trend positioning.
 Read `references/workflow-control-plane.md` when launching daemon, worker,
 status/log, task API, or multi-agent coordination workflows.
 Read `references/openapi-tool-surface.md` when converting API specs into MCP or

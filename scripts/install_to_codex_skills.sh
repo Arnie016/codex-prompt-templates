@@ -16,6 +16,10 @@ rewrite_paths_expr='s#../../references/#references/#g; s#plugins/codex-superchar
 for src in "$plugin_dir"/skills/*; do
   [ -d "$src" ] || continue
   name="$(basename "$src")"
+  if [ ! -f "$src/SKILL.md" ]; then
+    echo "Skill directory missing SKILL.md: $src" >&2
+    exit 1
+  fi
   dest="$dest_base/$name"
 
   mkdir -p "$dest"

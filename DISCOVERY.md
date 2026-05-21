@@ -129,6 +129,9 @@ Add social proof only when real:
 Avoid unverified claims such as "best", "largest", "official", or inflated
 token-savings numbers.
 
+Refresh `references/github-discovery-radar.md` before using dated GitHub trend,
+topic, stars, forks, public-repo visibility, or marketplace-discovery claims.
+
 ## Release Shape
 
 Recommended first public release:
@@ -157,6 +160,8 @@ Before publishing:
 - confirm no API keys, local tokens, personal email addresses, or private paths
   are present
 - run `make ci` and `make validate`
+- refresh `references/github-discovery-radar.md` if any public claim depends on
+  current GitHub evidence
 
 Use the helper:
 

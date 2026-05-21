@@ -95,6 +95,11 @@ Useful source classes:
 - vendor or maintainer security reports for tool-risk claims
 - local shallow clones under `sources/` for implementation patterns
 
+Use `$auto-skill-trend-github-discovery-radar` before turning GitHub popularity,
+topic, star, public launch, or "latest ecosystem" claims into README text,
+marketplace positioning, or trend-backed skills. Dated evidence from the
+2026-05-21 refresh lives in `references/github-discovery-radar.md`.
+
 ## Shell Command Policy
 
 Prefer small, inspectable commands:

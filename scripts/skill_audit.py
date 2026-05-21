@@ -151,6 +151,15 @@ def discover_skills(root: Path) -> list[SkillDoc]:
     return docs
 
 
+def skill_dirs_missing_skill_md(root: Path, docs: list[SkillDoc]) -> list[Path]:
+    doc_dirs = {doc.path.parent.resolve() for doc in docs}
+    missing: list[Path] = []
+    for path in sorted(p for p in root.iterdir() if p.is_dir()):
+        if path.resolve() not in doc_dirs:
+            missing.append(path)
+    return missing
+
+
 def has_trigger_language(description: str, body: str) -> bool:
     combined = f"{description}\n{body}".lower()
     return bool(
@@ -293,6 +302,10 @@ def main() -> int:
 
     docs = discover_skills(root)
     findings: list[Finding] = []
+    for path in skill_dirs_missing_skill_md(root, docs):
+        findings.append(
+            Finding("P1", path.name, "Skill directory is missing SKILL.md.", path / "SKILL.md")
+        )
     for doc in docs:
         findings.extend(audit_skill(doc, args.max_lines))
 

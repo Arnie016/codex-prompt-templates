@@ -32,6 +32,7 @@ Installed skills:
 | `$auto-skill-build-agent-run-ledger-dashboard` | Append + summarize a local `.agent-runs/runs.jsonl` run ledger |
 | `$auto-skill-build-sources-inventory` | Refresh a metadata-only inventory of local `sources/` clones |
 | `$auto-skill-build-source-pattern-synthesis` | Cluster multiple `sources/` clones into workflow families before building skills |
+| `$auto-skill-trend-github-discovery-radar` | Verify GitHub trend, topic, star, and public-discovery claims before using them |
 
 Source clones are in:
 
@@ -64,6 +65,10 @@ OpenAPI/API-to-tool surface planning notes are in:
 Public GitHub packaging and discovery notes are in:
 
 `DISCOVERY.md`
+
+Dated GitHub discovery and trend evidence is in:
+
+`references/github-discovery-radar.md`
 
 Copy/paste workflow examples are in:
 
