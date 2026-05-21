@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-FRONTMATTER_NAME_RE = re.compile(r"^name:\s*['\"]?([^'\"]+)['\"]?\s*$", re.MULTILINE)
+FRONTMATTER_NAME_RE = re.compile(r"^name:\s*['\"]?([^'\"\n]+)['\"]?\s*$", re.MULTILINE)
 FRONTMATTER_DESCRIPTION_RE = re.compile(
     r"^description:\s*(?:>\s*)?(.*?)(?:\n---|\Z)",
     re.MULTILINE | re.DOTALL,
@@ -111,12 +111,14 @@ def artifact_kind(path: Path, plugin_root: Path) -> str:
         return "reference"
     if len(parts) >= 2 and parts[0] == "scripts":
         return "script"
-    if rel in {"README.md", "DISCOVERY.md", "EXAMPLES.md", "SKILL_INDEX.md"}:
+    if rel == "SKILL_INDEX.md":
+        return "index"
+    if rel == "Makefile":
+        return "makefile"
+    if rel in {"README.md", "DISCOVERY.md", "EXAMPLES.md"}:
         return "doc"
     if rel == ".codex-plugin/plugin.json":
         return "metadata"
-    if rel == "Makefile":
-        return "makefile"
     return "other"
 
 
@@ -145,7 +147,11 @@ def evaluate_skill(path: Path, plugin_root: Path) -> tuple[list[Check], list[str
         ),
         Check(
             "workflow",
-            re.search(r"##\s*Workflow|##\s*Commands|##\s*Recommended", text, re.IGNORECASE)
+            re.search(
+                r"##[^\n]*(Workflow|Commands|Recommended|Process|Steps)",
+                text,
+                re.IGNORECASE,
+            )
             is not None,
             15,
             "body has workflow or commands",
@@ -234,6 +240,39 @@ def evaluate_doc(path: Path) -> tuple[list[Check], list[str]]:
     return checks, findings
 
 
+def evaluate_index(path: Path) -> tuple[list[Check], list[str]]:
+    findings: list[str] = []
+    if not path.exists():
+        return [Check("exists", False, 100, "index file exists")], ["missing index file"]
+    text = path.read_text(encoding="utf-8")
+    checks = [
+        Check("title", text.lstrip().startswith("# "), 20, "index has H1 title"),
+        Check("installed marker", "Installed skills:" in text, 25, "index has installed skills marker"),
+        Check("skill refs", len(re.findall(r"`\$[a-z0-9-]+`", text)) >= 10, 25, "index lists skill refs"),
+        Check("references", "references/" in text or "DISCOVERY.md" in text, 20, "index points to references"),
+        Check("not tiny", len(text.split()) >= 80, 10, "index is substantive enough"),
+    ]
+    findings.extend(check.message for check in checks if not check.ok)
+    return checks, findings
+
+
+def evaluate_makefile(path: Path) -> tuple[list[Check], list[str]]:
+    findings: list[str] = []
+    if not path.exists():
+        return [Check("exists", False, 100, "Makefile exists")], ["missing Makefile"]
+    text = path.read_text(encoding="utf-8")
+    checks = [
+        Check("phony", ".PHONY:" in text, 20, "Makefile declares phony targets"),
+        Check("help", re.search(r"^help:", text, re.MULTILINE) is not None, 20, "Makefile has help target"),
+        Check("ci", re.search(r"^ci:", text, re.MULTILINE) is not None, 20, "Makefile has ci target"),
+        Check("validate", re.search(r"^validate:", text, re.MULTILINE) is not None, 15, "Makefile has validate target"),
+        Check("install", re.search(r"^install:", text, re.MULTILINE) is not None, 15, "Makefile has install target"),
+        Check("feedback", re.search(r"^feedback:", text, re.MULTILINE) is not None, 10, "Makefile has feedback target"),
+    ]
+    findings.extend(check.message for check in checks if not check.ok)
+    return checks, findings
+
+
 def evaluate_metadata(path: Path) -> tuple[list[Check], list[str]]:
     findings: list[str] = []
     if not path.exists():
@@ -274,6 +313,10 @@ def evaluate_artifact(path: Path, plugin_root: Path) -> dict[str, Any]:
         checks, findings = evaluate_script(path)
     elif kind == "metadata":
         checks, findings = evaluate_metadata(path)
+    elif kind == "index":
+        checks, findings = evaluate_index(path)
+    elif kind == "makefile":
+        checks, findings = evaluate_makefile(path)
     else:
         checks, findings = evaluate_doc(path)
     score = score_checks(checks)
