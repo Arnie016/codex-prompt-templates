@@ -130,7 +130,11 @@ Avoid unverified claims such as "best", "largest", "official", or inflated
 token-savings numbers.
 
 Refresh `references/github-discovery-radar.md` before using dated GitHub trend,
-topic, stars, forks, public-repo visibility, or marketplace-discovery claims.
+topic, stars, forks, public-repo visibility, or marketplace-discovery claims:
+
+```bash
+make refresh-discovery-radar
+```
 
 ## Release Shape
 
@@ -158,7 +162,8 @@ Before publishing:
 - verify the MIT license is acceptable for this release
 - replace placeholder GitHub URLs
 - do not add live README clone commands until the GitHub repo URL is visible
-  and `references/github-discovery-radar.md` has been refreshed
+  and `references/github-discovery-radar.md` has been refreshed with
+  `make refresh-discovery-radar`
 - run `make public-readiness`; it should pass only after manifest/public
   metadata URLs point to a GitHub repo that is visible through refreshed
   evidence
@@ -180,6 +185,7 @@ For an existing local public git worktree, preview first and apply only after
 the dry run looks right:
 
 ```bash
+make refresh-discovery-radar
 make public-dry-run
 make public-sync
 ```

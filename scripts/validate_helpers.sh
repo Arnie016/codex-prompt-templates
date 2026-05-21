@@ -300,6 +300,54 @@ fi
 require_match 'manifest\.repository: URL points to `https://github\.com/example/missing-pack`' \
   "$tmp_dir/plugin_discovery_metadata_public.out"
 
+echo "== refresh_github_discovery_radar.py =="
+radar_fixture="$tmp_dir/radar-plugin"
+mkdir -p "$radar_fixture/.codex-plugin" "$radar_fixture/references"
+cat > "$radar_fixture/.codex-plugin/plugin.json" <<'EOF'
+{
+  "name": "radar-fixture",
+  "repository": "https://github.com/example/missing-pack",
+  "interface": {
+    "websiteURL": "https://github.com/example/missing-pack"
+  }
+}
+EOF
+cat > "$radar_fixture/references/github-discovery-radar.md" <<'EOF'
+# GitHub Discovery Radar
+
+Purpose: fixture.
+
+Last reviewed: 2026-05-21 UTC. Candidate public repo URL rechecked
+2026-05-21T00:00:00Z.
+
+## Sources Checked
+
+| Source | Evidence | Decision |
+|---|---|---|
+| GitHub API `repos/example/missing-pack` | stale | stale |
+EOF
+cat > "$tmp_dir/github_404.json" <<'EOF'
+{
+  "status": 404,
+  "body": {
+    "message": "Not Found"
+  }
+}
+EOF
+python3 "$scripts_dir/refresh_github_discovery_radar.py" \
+  --plugin-root "$radar_fixture" \
+  --api-json "$tmp_dir/github_404.json" \
+  --ls-remote-exit-code 128 \
+  --checked-at 2026-05-22T00:00:00Z \
+  --write > "$tmp_dir/refresh_github_discovery_radar.out"
+require_literal 'Radar updated: yes' "$tmp_dir/refresh_github_discovery_radar.out"
+require_literal 'Last reviewed: 2026-05-22 UTC. Candidate public repo URL rechecked' \
+  "$radar_fixture/references/github-discovery-radar.md"
+require_literal 'Returned HTTP 404 on 2026-05-22 UTC' \
+  "$radar_fixture/references/github-discovery-radar.md"
+require_literal 'do not publish live clone instructions' \
+  "$radar_fixture/references/github-discovery-radar.md"
+
 echo "== derive_memsearch_collection.sh =="
 fixture_root="$tmp_dir/Codex Supercharge Helper Fixture"
 mkdir -p "$fixture_root"

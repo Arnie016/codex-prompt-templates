@@ -24,19 +24,29 @@ separate from local source-pattern synthesis.
    discovery, and repository search qualifiers.
 3. Check exact repositories with GitHub API or GitHub pages before using star,
    fork, issue, license, pushed, or updated numbers.
-4. Run at least one narrow topic/query search and one exact-name or exact-phrase
+4. For this pack's public repository evidence, refresh the dated radar entry:
+
+   ```bash
+   make -C plugins/codex-supercharge refresh-discovery-radar
+   ```
+
+5. Run at least one narrow topic/query search and one exact-name or exact-phrase
    search; broad GitHub searches are noisy and must not become ranking claims.
-5. Classify each finding as `verified`, `unverified`, `noisy`, or
+6. Classify each finding as `verified`, `unverified`, `noisy`, or
    `inspiration-only`.
-6. For any fresh repo, installer, MCP server, downloaded binary, hook, or account
+7. For any fresh repo, installer, MCP server, downloaded binary, hook, or account
    tool, stop at read-only evidence and route through `$sandbox-source-intake`
    and `$mcp-safety-review` before execution.
-7. Write durable dated findings to
+8. Write durable dated findings to
    `plugins/codex-supercharge/references/github-discovery-radar.md`.
 
 ## Commands
 
 ```bash
+python3 plugins/codex-supercharge/scripts/refresh_github_discovery_radar.py \
+  --plugin-root plugins/codex-supercharge \
+  --write
+
 curl -sS -H 'Accept: application/vnd.github+json' \
   https://api.github.com/repos/OWNER/REPO
 
@@ -75,6 +85,7 @@ installing dependencies.
 ```bash
 python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" plugins/codex-supercharge/skills/auto-skill-trend-github-discovery-radar
 plugins/codex-supercharge/scripts/skill_audit.sh --strict plugins/codex-supercharge/skills
+python3 plugins/codex-supercharge/scripts/refresh_github_discovery_radar.py --plugin-root plugins/codex-supercharge
 ```
 
 Every trend-backed note must include the retrieval date, source URL, exact query

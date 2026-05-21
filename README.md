@@ -132,6 +132,12 @@ Refresh local feedback status after pack edits:
 make feedback
 ```
 
+Refresh the exact GitHub visibility evidence used by the release metadata gate:
+
+```bash
+make refresh-discovery-radar
+```
+
 Before treating the public export as release-ready, check publication metadata
 against the dated GitHub evidence:
 
@@ -175,6 +181,7 @@ scripts/prepare_public_repo.sh ../codex-agent-skills-public
 Preview or apply a sync into an existing local public git worktree:
 
 ```bash
+make refresh-discovery-radar
 make public-readiness
 make public-dry-run
 make public-sync
