@@ -22,6 +22,7 @@ Installed skills:
 | `$skill-quality-gate` | Audit skills/plugins before relying on them |
 | `$auto-skill-safety-external-skill-intake` | Safely inspect/adapt third-party skill packs before installation |
 | `$open-design-ui-library` | Use OpenDesign SaaS design systems when making UI |
+| `$codex-prompt-template-builder` | Create or adapt reusable Codex prompt templates and prompt packs |
 | `$auto-skill-audit-codex-supercharge-installed-drift` | Detect plugin vs installed skill/reference/script drift + resync |
 | `$auto-skill-safety-mcp-secret-guard` | Prevent secret leakage in MCP configs/logs |
 | `$model-cost-router` | Choose cheap/frontier/local model paths |
@@ -78,3 +79,11 @@ Dated GitHub discovery and trend evidence is in:
 Copy/paste workflow examples are in:
 
 `EXAMPLES.md`
+
+Reusable Codex prompt templates are in:
+
+`prompt-templates/`
+
+Prompt template system notes are in:
+
+`references/prompt-template-system.md`

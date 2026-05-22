@@ -34,6 +34,7 @@ one support skill.
 | "Run bounded iterative experiments" | `$experiment-loop-runner` | `$agent-memory-ledger` |
 | "Choose model tier or cost route" | `$model-cost-router` | `$low-token-context` |
 | "Import third-party skill/prompt pack" | `$auto-skill-safety-external-skill-intake` | `$skill-quality-gate` |
+| "Create reusable prompt templates" | `$codex-prompt-template-builder` | `$skill-quality-gate` |
 | "Create many useful skills" | `$skill-pack-factory` | `$skill-quality-gate` |
 | "Audit my skill/plugin pack" | `$skill-quality-gate` | `$low-token-context` |
 | "Clone fresh repos safely" | `$sandbox-source-intake` | `$repo-intelligence-brief` |
@@ -59,6 +60,10 @@ one support skill.
 - If the source is an external skill pack, slash-command pack, hook plugin, or
   prompt catalogue, run `$auto-skill-safety-external-skill-intake` before
   `$skill-pack-factory`.
+- If the task creates or adapts reusable Codex prompt templates, use
+  `$codex-prompt-template-builder`. If the template pack came from an external
+  source, run `$auto-skill-safety-external-skill-intake` first; run
+  `$skill-quality-gate` before publishing.
 - If the task compares multiple local source clones before deciding what to
   build, use `$auto-skill-build-source-pattern-synthesis` before
   `$skill-pack-factory`.
@@ -105,6 +110,8 @@ Read `references/openapi-tool-surface.md` when converting API specs into MCP or
 agent tool surfaces.
 Read `references/open-design-ui-library.md` when selecting UI systems,
 tokens, or craft checks.
+Read `references/prompt-template-system.md` and `prompt-templates/README.md`
+when creating or adapting reusable prompt templates.
 Read `references/skill-routing-boundaries.md` when routing overlaps.
 
 ## Validation

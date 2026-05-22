@@ -21,7 +21,7 @@ Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo intelligenc
 Use this longer description in marketplace submissions:
 
 ```text
-Codex Agent Skills is an unofficial SKILL.md skill pack for OpenAI Codex. It adds reusable workflows for agentic software engineering: low-token context, repo intelligence, MCP and API-to-tool safety, skill-pack creation, source research, durable memory, run ledgers, and validation gates.
+Codex Agent Skills is an unofficial SKILL.md skill pack for OpenAI Codex. It adds reusable workflows for agentic software engineering: low-token context, repo intelligence, MCP and API-to-tool safety, prompt templates, skill-pack creation, source research, durable memory, run ledgers, and validation gates.
 ```
 
 Avoid claiming official OpenAI ownership. Use "for OpenAI Codex" or "compatible
@@ -73,13 +73,14 @@ The first screen should answer:
 - who it is for: developers using Codex, Claude Code, Cursor, Gemini CLI, or
   other SKILL.md-compatible agent workflows
 - what it does: workflow routing, MCP safety, repo intelligence, memory,
-  OpenAPI tool-surface planning, validation
+  OpenAPI tool-surface planning, reusable prompt templates, validation
 - how to install: clone, `make install`, restart Codex
 - why it is safer: safety review, secret guard, deterministic audits
 
 Use the exact phrases `Agent Skills`, `Codex skills`, `OpenAI Codex`, `MCP`,
-`AI coding agents`, `SKILL.md`, and `agentic workflow` naturally in the README.
-These are discovery terms, not decoration.
+`AI coding agents`, `SKILL.md`, `agentic workflow`, `Codex prompt templates`,
+and `prompt pack` naturally in the README. These are discovery terms, not
+decoration.
 
 ## Useful First
 
@@ -93,6 +94,8 @@ release focused on workflows that solve immediate pain:
 5. OpenAPI surface audit before generated tools.
 6. Skill quality gate and CI validation.
 7. Install script plus drift check.
+8. Prompt templates that turn repeated multi-plugin workflows into copy/paste
+   Codex operating briefs.
 
 Do not lead with every experimental skill. Lead with the workflows a new user
 can run in the first 10 minutes.
@@ -110,6 +113,8 @@ Candidate marketplace/category phrases:
 
 - Agent Skills
 - Codex Skills
+- Codex Prompt Templates
+- Prompt Pack
 - AI Coding Agents
 - MCP Safety
 - Developer Tools
@@ -146,7 +151,7 @@ v0.1.0 - Codex Agent Skills
 
 Release notes:
 
-- 30 Codex skills
+- 31 Codex skills
 - shared references and helper scripts
 - install sync to `~/.codex/skills`
 - skill audit, discovery audit, helper validation, installed-drift check

@@ -20,6 +20,7 @@ layer for agentic software work:
   payload drift before trust expands
 - preserve durable project memory and local wiki pages
 - route OpenAPI specs into narrow, safer tool-surface plans
+- reuse Codex prompt templates for multi-plugin agentic workflows
 - track agent runs, costs, traces, validation, and recurring maintenance loops
 - validate every skill with deterministic helper scripts
 
@@ -64,6 +65,7 @@ Common entry points:
 | Review MCP/tool/install risk | `$mcp-safety-review` |
 | Clean MCP config secrets | `$auto-skill-safety-mcp-secret-guard` |
 | Turn OpenAPI into a safer tool plan | `$openapi-to-mcp-skill` |
+| Create reusable Codex prompt templates | `$codex-prompt-template-builder` |
 | Create or audit skill packs | `$skill-pack-factory`, `$skill-quality-gate` |
 | Grade Supercharge edits | `$auto-skill-build-supercharge-feedback-loop` |
 | Run pack maintenance | `$auto-skill-ops-supercharge-maintenance-pass` |
@@ -90,13 +92,39 @@ $openapi-to-mcp-skill Inspect ./openapi.json and design a safe, narrow tool surf
 $skill-quality-gate Audit this skill pack before I publish it.
 ```
 
+```text
+$codex-prompt-template-builder Turn this recurring workflow into a reusable
+copy/paste Codex prompt template with skill routing, plugin lanes, safety gates,
+validation, and expected output.
+```
+
 See [EXAMPLES.md](EXAMPLES.md) for more copy/paste workflows and expected
 results.
+
+## Prompt Templates
+
+This repository also includes reusable Codex prompt templates in
+[prompt-templates/](prompt-templates/). They are designed for workflows that
+need more than a one-line prompt: plugin orchestration, repo launches,
+full-stack app builds, MCP safety reviews, OpenAPI tool-surface planning,
+source research to skills, video production, and weekly operator briefs.
+
+List and validate the template catalog:
+
+```bash
+make templates
+python3 scripts/prompt_template_catalog.py --table
+```
+
+Use `$codex-prompt-template-builder` when creating or adapting new templates.
+The template system notes are in
+[references/prompt-template-system.md](references/prompt-template-system.md).
 
 ## Repository Layout
 
 ```text
 skills/          Installable Codex Agent Skills
+prompt-templates/ Reusable copy/paste Codex prompt templates
 references/      Shared source notes, routing boundaries, and long-form guides
 scripts/         Deterministic validation, audit, inventory, and install helpers
 .codex-plugin/   Codex plugin metadata
@@ -112,6 +140,12 @@ Run a lightweight CI-compatible check:
 
 ```bash
 make ci
+```
+
+Validate the prompt template catalog:
+
+```bash
+make templates
 ```
 
 Run the full local maintenance pass:

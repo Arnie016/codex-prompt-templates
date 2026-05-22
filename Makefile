@@ -1,4 +1,4 @@
-.PHONY: help audit ci validate install install-direct feedback refresh-discovery-radar public-readiness public-dry-run public-sync clean
+.PHONY: help audit ci templates validate install install-direct feedback refresh-discovery-radar public-readiness public-dry-run public-sync clean
 .DEFAULT_GOAL := help
 
 SUPERCHARGE_PLUGIN ?= .
@@ -11,6 +11,7 @@ help:
 	@echo "Targets:"
 	@echo "  make audit      # skill_audit.sh on skills"
 	@echo "  make ci         # CI-compatible audit + helper smoke checks"
+	@echo "  make templates  # validate reusable Codex prompt templates"
 	@echo "  make validate   # full maintenance pass (audit + helpers + quick_validate)"
 	@echo "  make install    # validate + sync to $$HOME/.codex/skills"
 	@echo "  make install-direct # sync skills without quick_validate.py"
@@ -31,6 +32,9 @@ ci:
 	@$(SUPERCHARGE_PLUGIN)/scripts/skill_audit.sh --strict $(SKILLS_DIR)
 	@python3 $(SUPERCHARGE_PLUGIN)/scripts/plugin_discovery_audit.py --plugin-root $(SUPERCHARGE_PLUGIN) --strict
 	@$(SUPERCHARGE_PLUGIN)/scripts/validate_helpers.sh
+
+templates:
+	@python3 $(SUPERCHARGE_PLUGIN)/scripts/prompt_template_catalog.py --templates-dir $(SUPERCHARGE_PLUGIN)/prompt-templates --validate
 
 validate:
 	@$(SUPERCHARGE_PLUGIN)/scripts/maintenance_pass.sh

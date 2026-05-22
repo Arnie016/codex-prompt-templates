@@ -112,7 +112,31 @@ Expected result:
 - Validation gaps.
 - Concrete changes before publishing.
 
-## 8. Run A Maintenance Pass
+## 8. Create A Reusable Prompt Template
+
+```text
+$codex-prompt-template-builder Create a reusable Codex prompt template for a
+plugin-orchestrated workbench. It should map app building, documents,
+browser/computer control, admin connectors, media production, research,
+safety gates, and validation into one copy/paste prompt.
+```
+
+Useful commands:
+
+```bash
+make templates
+python3 scripts/prompt_template_catalog.py --table
+```
+
+Expected result:
+
+- A reusable template in `prompt-templates/`.
+- Clear placeholders instead of private account details.
+- Skill/plugin routing lanes.
+- Safety gates for untrusted tools, account actions, secrets, and production.
+- Template catalog validation.
+
+## 9. Run A Maintenance Pass
 
 ```text
 $auto-skill-ops-supercharge-maintenance-pass Run a deterministic maintenance

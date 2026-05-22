@@ -93,6 +93,18 @@ python3 "$scripts_dir/plugin_discovery_audit.py" \
 require_match '^Findings: P1=0 P2=0 P3=0$' "$tmp_dir/plugin_discovery.out"
 require_match '^OK$' "$tmp_dir/plugin_discovery.out"
 
+echo "== prompt_template_catalog.py =="
+python3 "$scripts_dir/prompt_template_catalog.py" \
+  --templates-dir "$plugin_dir/prompt-templates" \
+  --validate > "$tmp_dir/prompt_templates.out"
+require_match '^Prompt template validation passed: [1-9][0-9]* template\(s\)$' \
+  "$tmp_dir/prompt_templates.out"
+python3 "$scripts_dir/prompt_template_catalog.py" \
+  --templates-dir "$plugin_dir/prompt-templates" \
+  --table > "$tmp_dir/prompt_templates_table.out"
+require_literal 'Plugin-Orchestrated Codex Workbench' \
+  "$tmp_dir/prompt_templates_table.out"
+
 discovery_fixture="$tmp_dir/discovery-plugin"
 mkdir -p "$discovery_fixture/.codex-plugin" \
   "$discovery_fixture/references" \

@@ -14,6 +14,9 @@
     "codex",
     "agent-skills",
     "codex-skills",
+    "codex-prompts",
+    "prompt-templates",
+    "prompt-pack",
     "agentic-skills",
     "skills",
     "mcp",
@@ -29,7 +32,7 @@
   "interface": {
     "displayName": "Codex Agent Skills",
     "shortDescription": "Agent Skills for Codex workflow automation and MCP safety",
-    "longDescription": "An unofficial Codex skill pack that packages current agent-tooling patterns into practical Agent Skills: workflow routing, codebase intelligence, MCP safety, OpenAPI tool-surface planning, memory, wiki synthesis, observability, model routing, validation gates, and skill generation.",
+    "longDescription": "An unofficial Codex skill pack that packages current agent-tooling patterns into practical Agent Skills: workflow routing, codebase intelligence, MCP safety, OpenAPI tool-surface planning, reusable Codex prompt templates, memory, wiki synthesis, observability, model routing, validation gates, and skill generation.",
     "developerName": "Codex Agent Skills contributors",
     "category": "Productivity",
     "capabilities": [
@@ -44,6 +47,7 @@
       "When workflow routing overlaps, read references/skill-routing-boundaries.md before loading multiple skills.",
       "Use $low-token-context to prepare a compact task pack.",
       "Use $open-design-ui-library for frontend/UI design work before inventing new visual systems.",
+      "Use $codex-prompt-template-builder when creating reusable Codex prompt templates or prompt packs.",
       "Use $automation-skill-forge when an automation run should produce a named reusable skill.",
       "Use $auto-skill-build-supercharge-feedback-loop after creating, editing, reviewing, grading, or validating Codex Supercharge artifacts.",
       "Use $mcp-safety-review before $mcp-server-lab when an MCP server, tool, install script, or credential boundary is untrusted."
