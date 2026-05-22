@@ -1,10 +1,11 @@
 # GitHub Discovery Radar
 
 Purpose: preserve dated evidence for public discovery, trend, and popularity
-claims about the Codex Agent Skills pack and the broader agent-skill ecosystem.
+claims about the Codex Prompt Templates pack and the broader agent-skill
+ecosystem.
 
-Last reviewed: 2026-05-21 UTC. Candidate public repo URL rechecked
-2026-05-21T18:24:00Z.
+Last reviewed: 2026-05-22 UTC. Candidate public repo URL rechecked
+2026-05-22T09:06:55Z.
 
 ## Sources Checked
 
@@ -14,7 +15,7 @@ Last reviewed: 2026-05-21 UTC. Candidate public repo URL rechecked
 | GitHub repository topics docs | `https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics` says topics help users explore repositories in a subject area and find related repositories. | Verified: GitHub topics are worth setting after public repo creation. |
 | GitHub repository search docs | `https://github.com/github/docs/blob/main/content/search-github/searching-on-github/searching-for-repositories.md` documents `in:readme`, `in:topics`, `stars:`, `pushed:`, and `topic:` qualifiers. | Verified: use structured queries for discovery checks. |
 | `https://github.com/openai/skills` and GitHub API `repos/openai/skills` | API returned `openai/skills`, 19,722 stars, 1,306 forks, created `2025-11-25T06:25:42Z`, updated `2026-05-21T06:39:57Z`, pushed `2026-05-20T20:51:03Z`; GitHub page showed the repo as a Codex skills catalog. | Verified: official skills catalog is a strong ecosystem anchor, not social proof for this pack. |
-| GitHub API `repos/arnav/codex-agent-skills` | Returned HTTP 404 on 2026-05-21 UTC; `git ls-remote https://github.com/arnav/codex-agent-skills.git HEAD` also reported repository not found at 2026-05-21T18:24:00Z. | Verified: the candidate public URL was not visible through unauthenticated GitHub API or Git remote lookup at review time; do not publish live clone instructions, release metadata URLs, or claim public stars, forks, installs, or topic presence yet. |
+| GitHub API `repos/arnav/codex-prompt-templates` | Returned HTTP 404 on 2026-05-22 UTC; `git ls-remote https://github.com/arnav/codex-prompt-templates.git HEAD` also reported repository not found at 2026-05-22T09:06:55Z. | Verified: the candidate public URL was not visible through unauthenticated GitHub API or Git remote lookup at review time; do not publish live clone instructions, release metadata URLs, or claim public stars, forks, installs, or topic presence yet. |
 
 ## Search Checks
 
@@ -31,8 +32,9 @@ claims.
 
 ## Current Decisions
 
-- Keep the public title `Codex Agent Skills`; it matches the official skills
-  vocabulary and is clear about Codex compatibility.
+- Keep the public title `Codex Prompt Templates & Agent Skills`; it matches the
+  exact prompt-template search lane while preserving the official skills
+  vocabulary and Codex compatibility.
 - Keep README and metadata terms around `Agent Skills`, `Codex skills`,
   `OpenAI Codex`, `MCP`, `SKILL.md`, and `agentic workflow`, but use them as
   accurate descriptors rather than hype.
@@ -55,7 +57,7 @@ claims.
 
    ```bash
    curl -sS -H 'Accept: application/vnd.github+json' \
-     https://api.github.com/repos/arnav/codex-agent-skills
+     https://api.github.com/repos/arnav/codex-prompt-templates
    ```
 
 3. Check topic/search lanes:

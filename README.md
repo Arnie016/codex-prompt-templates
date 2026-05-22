@@ -1,7 +1,16 @@
-# Codex Agent Skills
+# Codex Prompt Templates & Agent Skills
 
-Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo
-intelligence, memory, and AI coding-agent ops.
+Color-coded Codex prompt templates and Agent Skills for plugin-orchestrated AI
+coding workflows, MCP safety, repo intelligence, memory, and automation.
+
+[![Codex](https://img.shields.io/badge/OpenAI%20Codex-111827)](#)
+[![Prompt Templates](https://img.shields.io/badge/Prompt%20Templates-06B6D4)](prompt-templates/)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-2563EB)](SKILL_INDEX.md)
+[![MCP Safety](https://img.shields.io/badge/MCP%20Safety-DC2626)](skills/mcp-safety-review/SKILL.md)
+[![GitHub](https://img.shields.io/badge/GitHub-181717)](#)
+[![Vercel](https://img.shields.io/badge/Vercel-000000)](#)
+[![Neon](https://img.shields.io/badge/Neon-00E599)](#)
+[![Remotion](https://img.shields.io/badge/Remotion-0B84F3)](#)
 
 This is an unofficial, community/local skill pack for Codex. It packages
 repeatable engineering workflows as `SKILL.md` folders with shared references
@@ -23,6 +32,13 @@ layer for agentic software work:
 - reuse Codex prompt templates for multi-plugin agentic workflows
 - track agent runs, costs, traces, validation, and recurring maintenance loops
 - validate every skill with deterministic helper scripts
+
+## Color-Coded Prompt Gallery
+
+Start with [PROMPT_GALLERY.md](PROMPT_GALLERY.md) for the GitHub-friendly,
+color-coded view of the templates and plugin lanes. The gallery maps each
+workflow to badges for GitHub, Vercel, Neon, Browser, Computer Use, Google
+Workspace, Slack, Linear, Remotion, MCP, OpenAPI, and Codex Agent Skills.
 
 ## Install
 
@@ -187,21 +203,23 @@ syntax, helper smoke tests, and installed-copy drift after install.
 Recommended GitHub repository name:
 
 ```text
-codex-agent-skills
+codex-prompt-templates
 ```
 
 Recommended GitHub description:
 
 ```text
-Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo intelligence, memory, and AI coding-agent ops.
+Color-coded Codex prompt templates and Agent Skills for plugin-orchestrated AI coding workflows, MCP safety, repo intelligence, and automation.
 ```
 
 Recommended topics:
 
 ```text
-codex-skills agent-skills agentic-skills ai-agent-skills codex-cli
-openai-codex mcp ai-agents ai-workflows coding-agents agentic-workflow
-skill-md developer-tools workflow-automation context-engineering
+codex-prompt-templates codex-prompts prompt-templates ai-agent-prompts
+agent-prompts codex-skills agent-skills agentic-skills ai-agent-skills
+openai-codex mcp mcp-prompts ai-agents ai-workflows coding-agents
+agentic-workflow skill-md prompt-engineering developer-tools
+workflow-automation context-engineering
 ```
 
 See [DISCOVERY.md](DISCOVERY.md) for the publishing checklist.
@@ -209,7 +227,7 @@ See [DISCOVERY.md](DISCOVERY.md) for the publishing checklist.
 Prepare a clean upload copy:
 
 ```bash
-scripts/prepare_public_repo.sh ../codex-agent-skills-public
+scripts/prepare_public_repo.sh ../codex-prompt-templates-public
 ```
 
 Preview or apply a sync into an existing local public git worktree:

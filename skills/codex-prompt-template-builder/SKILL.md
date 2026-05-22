@@ -22,7 +22,9 @@ and expected output.
 2. Inspect `prompt-templates/README.md` and choose the closest template.
 3. If no template fits, create one new template with frontmatter and a concrete
    prompt body.
-4. Keep the template reusable:
+4. For public prompt packs, add or update color-coded plugin lanes in
+   `PROMPT_GALLERY.md` or `prompt-templates/README.md`.
+5. Keep the template reusable:
    - role and outcome
    - dynamic inputs/placeholders
    - plugins or skills to use
@@ -30,9 +32,9 @@ and expected output.
    - execution steps
    - validation
    - final output format
-5. For prompt packs, add the template to `prompt-templates/` and update the
+6. For prompt packs, add the template to `prompt-templates/` and update the
    catalog only when discovery changes.
-6. Run the template catalog validator.
+7. Run the template catalog validator.
 
 ## Template Frontmatter
 
@@ -76,5 +78,6 @@ python3 scripts/prompt_template_catalog.py --table
 - The template has complete frontmatter and no placeholder secrets.
 - The prompt states dynamic inputs, tools/skills/plugins, safety gates,
   workflow, verification, and output format.
+- Public templates have clear color-coded plugin/capability lanes when useful.
 - The prompt can be copied into Codex without requiring hidden repo context.
 - `python3 scripts/prompt_template_catalog.py --validate` passes.

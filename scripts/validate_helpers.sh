@@ -105,6 +105,13 @@ python3 "$scripts_dir/prompt_template_catalog.py" \
 require_literal 'Plugin-Orchestrated Codex Workbench' \
   "$tmp_dir/prompt_templates_table.out"
 
+echo "== prompt gallery =="
+gallery_file="$plugin_dir/PROMPT_GALLERY.md"
+[ -f "$gallery_file" ] || fail "Missing PROMPT_GALLERY.md"
+require_literal 'codex-prompt-templates' "$gallery_file"
+require_literal 'Plugin-Orchestrated Codex Workbench' "$gallery_file"
+require_literal 'MCP Safety Integration Review' "$gallery_file"
+
 discovery_fixture="$tmp_dir/discovery-plugin"
 mkdir -p "$discovery_fixture/.codex-plugin" \
   "$discovery_fixture/references" \

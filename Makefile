@@ -3,7 +3,7 @@
 
 SUPERCHARGE_PLUGIN ?= .
 SKILLS_DIR ?= $(SUPERCHARGE_PLUGIN)/skills
-PUBLIC_REPO ?= ../codex-agent-skills-public
+PUBLIC_REPO ?= ../codex-prompt-templates-public
 
 help:
 	@echo "Codex Agent Skills maintenance"

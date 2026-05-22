@@ -19,6 +19,8 @@ Every template in `prompt-templates/` has:
 - placeholders wrapped in `{BRACES}`
 - safety notes
 - expected outputs
+- color-coded plugin/capability badges in `PROMPT_GALLERY.md` or the catalog
+  when the template is meant for public discovery
 
 The prompt body should be directly usable. It should not depend on hidden
 personal context or private accounts unless the template clearly marks that as
@@ -50,6 +52,7 @@ A template is worth adding when it:
 - prevents unsafe tool use
 - preserves a useful project pattern
 - gives a clear final artifact shape
+- makes plugin lanes obvious through concise badges or labels
 - can be validated or reviewed
 
 Avoid templates that are just generic "be helpful" instructions. Each template
@@ -68,6 +71,10 @@ The screenshot prompt works because it gives Codex a map of capability lanes:
 
 This repository turns that idea into reusable templates with placeholders and
 safety gates, rather than one personal mega-prompt.
+
+For GitHub display, use Shields-style badges for color. Keep the badges
+secondary to the workflow: the badge should signal a lane, not replace the
+instructions, validation, or safety gate.
 
 ## Safety Rules
 

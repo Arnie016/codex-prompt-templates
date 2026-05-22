@@ -1,27 +1,27 @@
 # Discovery Playbook
 
-Purpose: make `codex-agent-skills` useful enough to earn stars and structured
-enough for GitHub, search engines, ChatGPT, Gemini, agent-skill directories, and
-OSSInsight-style trend pages to understand it.
+Purpose: make `codex-prompt-templates` useful enough to earn stars and
+structured enough for GitHub, search engines, ChatGPT, Gemini, agent-skill
+directories, and OSSInsight-style trend pages to understand it.
 
 ## Positioning
 
 Use this public title:
 
 ```text
-Codex Agent Skills
+Codex Prompt Templates & Agent Skills
 ```
 
 Use this short description everywhere:
 
 ```text
-Agent Skills for OpenAI Codex: workflow automation, MCP safety, repo intelligence, memory, and AI coding-agent ops.
+Color-coded Codex prompt templates and Agent Skills for plugin-orchestrated AI coding workflows, MCP safety, repo intelligence, and automation.
 ```
 
 Use this longer description in marketplace submissions:
 
 ```text
-Codex Agent Skills is an unofficial SKILL.md skill pack for OpenAI Codex. It adds reusable workflows for agentic software engineering: low-token context, repo intelligence, MCP and API-to-tool safety, prompt templates, skill-pack creation, source research, durable memory, run ledgers, and validation gates.
+Codex Prompt Templates & Agent Skills is an unofficial prompt pack and SKILL.md skill pack for OpenAI Codex. It adds color-coded, reusable workflows for agentic software engineering: plugin orchestration, low-token context, repo intelligence, MCP and API-to-tool safety, prompt templates, skill-pack creation, source research, durable memory, run ledgers, and validation gates.
 ```
 
 Avoid claiming official OpenAI ownership. Use "for OpenAI Codex" or "compatible
@@ -32,7 +32,7 @@ with Codex" rather than "OpenAI's" or "official".
 Repository name:
 
 ```text
-codex-agent-skills
+codex-prompt-templates
 ```
 
 Homepage: point to the GitHub repo until a docs site exists.
@@ -41,17 +41,23 @@ Topics:
 
 ```text
 codex-skills
+codex-prompt-templates
+codex-prompts
+prompt-templates
+ai-agent-prompts
+agent-prompts
 agent-skills
 agentic-skills
 ai-agent-skills
-codex-cli
 openai-codex
 mcp
+mcp-prompts
 ai-agents
 ai-workflows
 coding-agents
 agentic-workflow
 skill-md
+prompt-engineering
 developer-tools
 workflow-automation
 context-engineering
@@ -72,8 +78,8 @@ The first screen should answer:
 - what this is: an unofficial Codex Agent Skills pack
 - who it is for: developers using Codex, Claude Code, Cursor, Gemini CLI, or
   other SKILL.md-compatible agent workflows
-- what it does: workflow routing, MCP safety, repo intelligence, memory,
-  OpenAPI tool-surface planning, reusable prompt templates, validation
+- what it does: color-coded Codex prompt templates, workflow routing, MCP
+  safety, repo intelligence, memory, OpenAPI tool-surface planning, validation
 - how to install: clone, `make install`, restart Codex
 - why it is safer: safety review, secret guard, deterministic audits
 
@@ -96,6 +102,7 @@ release focused on workflows that solve immediate pain:
 7. Install script plus drift check.
 8. Prompt templates that turn repeated multi-plugin workflows into copy/paste
    Codex operating briefs.
+9. Color-coded capability badges so readers can see plugin lanes at a glance.
 
 Do not lead with every experimental skill. Lead with the workflows a new user
 can run in the first 10 minutes.
@@ -146,12 +153,13 @@ make refresh-discovery-radar
 Recommended first public release:
 
 ```text
-v0.1.0 - Codex Agent Skills
+v0.1.0 - Codex Prompt Templates & Agent Skills
 ```
 
 Release notes:
 
 - 31 Codex skills
+- 8 color-coded Codex prompt templates
 - shared references and helper scripts
 - install sync to `~/.codex/skills`
 - skill audit, discovery audit, helper validation, installed-drift check
