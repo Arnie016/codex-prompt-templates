@@ -35,6 +35,10 @@ the repository contains.
 | [Video Research And Production Operator](prompt-templates/video-research-production.md) | ![Remotion](https://img.shields.io/badge/Remotion-0B84F3) ![YouTube](https://img.shields.io/badge/YouTube-FF0000) ![Diagrams](https://img.shields.io/badge/Diagrams-6965DB) | "Coordinate research, assets, diagrams, scripts, and motion graphics." |
 | [Weekly Operator Brief](prompt-templates/weekly-operator-brief.md) | ![Gmail](https://img.shields.io/badge/Gmail-EA4335) ![Calendar](https://img.shields.io/badge/Calendar-4285F4) ![Linear](https://img.shields.io/badge/Linear-5E6AD2) ![Google Drive](https://img.shields.io/badge/Google%20Drive-0F9D58) | "Turn my week of email, calendar, docs, tasks, and repos into a focused plan." |
 
+The workbench template includes a plain-text color map inside the copy/paste
+prompt itself. The Markdown badges above are for GitHub display; the inline map
+is what survives inside an agent prompt box.
+
 ## Copy/Paste Launch Snippet
 
 ```text

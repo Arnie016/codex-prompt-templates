@@ -22,6 +22,17 @@ work, avoid unnecessary context loading, and validate every meaningful result.
 
 Available capability lanes:
 
+- Color map:
+  - [black] GitHub, Vercel: repository, deployment, CI, release work
+  - [green] Neon, Supabase, database tools: data models, SQL, migrations
+  - [purple] AI Gateway, model routing: AI features, evals, fallbacks
+  - [blue] Browser, Documents: UI checks, docs, reports
+  - [indigo] Computer Use, Presentations: human-interface actions, decks
+  - [red] Gmail, YouTube: inbox/video surfaces that need extra confirmation
+  - [yellow] Calendar, Readwise: scheduling and knowledge recall
+  - [violet] Slack, Linear, Remotion, diagrams: team ops, tasks, motion, visuals
+  - [orange/red] MCP, OpenAPI, Safety: tool boundaries, credentials, install risk
+
 - App building: use GitHub for repository work, Vercel or the configured hosting
   plugin for deployment, database connectors when available, and AI gateway/model
   routing tools only when the task needs AI features.

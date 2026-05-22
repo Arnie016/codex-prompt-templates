@@ -7,6 +7,11 @@ when a workflow becomes repeated.
 See the top-level [color-coded prompt gallery](../PROMPT_GALLERY.md) for
 GitHub-ready plugin badges and capability lanes.
 
+The [`plugin-orchestrated-workbench.md`](plugin-orchestrated-workbench.md)
+template also includes an inline color map inside the copy/paste prompt, so the
+capability legend survives when users paste it into Codex, ChatGPT, Gemini, or
+another agent client.
+
 Run the catalog:
 
 ```bash
