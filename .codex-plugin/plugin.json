@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "description": "Color-coded Codex prompt templates and Agent Skills for plugin-orchestrated AI coding workflows, MCP safety, repo intelligence, and automation.",
   "author": {
-    "name": "Codex Agent Skills contributors",
+    "name": "Codex Prompt Templates contributors",
     "email": "noreply@example.com",
-    "url": "https://github.com/arnav/codex-prompt-templates"
+    "url": "https://github.com/Arnie016/codex-prompt-templates"
   },
-  "homepage": "https://github.com/arnav/codex-prompt-templates",
-  "repository": "https://github.com/arnav/codex-prompt-templates",
+  "homepage": "https://github.com/Arnie016/codex-prompt-templates",
+  "repository": "https://github.com/Arnie016/codex-prompt-templates",
   "license": "MIT",
   "keywords": [
     "codex",
@@ -38,15 +38,15 @@
     "displayName": "Codex Prompt Templates & Agent Skills",
     "shortDescription": "Color-coded Codex prompt templates, Agent Skills, and MCP safety",
     "longDescription": "An unofficial prompt pack and Codex skill pack that packages current agent-tooling patterns into practical, color-coded Codex prompt templates and Agent Skills: plugin orchestration, workflow routing, codebase intelligence, MCP safety, OpenAPI tool-surface planning, memory, wiki synthesis, observability, model routing, validation gates, and skill generation.",
-    "developerName": "Codex Agent Skills contributors",
+    "developerName": "Codex Prompt Templates contributors",
     "category": "Productivity",
     "capabilities": [
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/arnav/codex-prompt-templates",
-    "privacyPolicyURL": "https://github.com/arnav/codex-prompt-templates/blob/main/SECURITY.md",
-    "termsOfServiceURL": "https://github.com/arnav/codex-prompt-templates/blob/main/LICENSE",
+    "websiteURL": "https://github.com/Arnie016/codex-prompt-templates",
+    "privacyPolicyURL": "https://github.com/Arnie016/codex-prompt-templates/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/Arnie016/codex-prompt-templates/blob/main/LICENSE",
     "defaultPrompt": [
       "Use $codex-supercharge-router to choose the right workflow.",
       "When workflow routing overlaps, read references/skill-routing-boundaries.md before loading multiple skills.",

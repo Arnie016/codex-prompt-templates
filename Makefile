@@ -18,8 +18,8 @@ help:
 	@echo "  make feedback   # grade pack artifacts and refresh local feedback status"
 	@echo "  make refresh-discovery-radar # refresh exact GitHub visibility evidence"
 	@echo "  make public-readiness # check publication metadata against dated GitHub evidence"
-	@echo "  make public-dry-run # preview sync to ../codex-agent-skills-public"
-	@echo "  make public-sync # apply sync to ../codex-agent-skills-public"
+	@echo "  make public-dry-run # preview sync to ../codex-prompt-templates-public"
+	@echo "  make public-sync # apply sync to ../codex-prompt-templates-public"
 	@echo
 	@echo "Notes:"
 	@echo "  - Runs scripts under $(SUPERCHARGE_PLUGIN)/scripts/"

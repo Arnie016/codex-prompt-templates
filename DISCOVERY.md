@@ -189,7 +189,7 @@ Before publishing:
 Use the helper:
 
 ```bash
-scripts/prepare_public_repo.sh ../codex-agent-skills-public
+scripts/prepare_public_repo.sh ../codex-prompt-templates-public
 ```
 
 Then inspect the generated copy before upload.
